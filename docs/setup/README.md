@@ -38,4 +38,13 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Pi-hole, AdGuard Home and NextDNS](https://vetter.sh/setup/dns-filters/): Why DNS filters can't use an IP blocklist, and what to use alongside them.
 
+## Coming soon
+
+- **WordPress**: A plugin that protects the login page, XML-RPC and comment forms.
+- **Magento 2 / Adobe Commerce**: An extension that protects the admin and customer login pages.
+- **OpenMage (Magento 1)**: The same protection for stores on the community-maintained Magento 1.
+- **Joomla**: An extension that protects the administrator and user login pages.
+- **Drupal**: A module that protects the login and registration forms.
+- **OpenWrt 23.05 and later**: Vetter as a feed for the current banIP (1.x).
+
 If a guide doesn't work on your version, please [open an issue](https://github.com/vetter-sh/vetter/issues/new?template=docs-problem.yml).
