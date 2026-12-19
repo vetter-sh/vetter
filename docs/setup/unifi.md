@@ -1,6 +1,6 @@
 # UniFi
 
-UniFi gateways load the plain .v4.txt and .v6.txt lists as Network Lists, refreshed daily.
+Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

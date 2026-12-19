@@ -1,6 +1,6 @@
 # fail2ban
 
-Keep fail2ban and add Vetter next to it with nftables or ipset: known attackers are dropped, new ones still get banned.
+Keep it and add Vetter alongside through nftables or ipset. Known attackers are dropped, and new ones still get banned.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

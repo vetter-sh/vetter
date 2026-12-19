@@ -1,6 +1,6 @@
 # nftables
 
-For hosts or routers using nftables: two interval sets, refreshed hourly in one transaction.
+Two interval sets on hosts or routers, refreshed hourly in one transaction.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

@@ -1,6 +1,6 @@
 # CSF
 
-ConfigServer Security & Firewall downloads the list itself via csf.blocklists.
+Downloads the list itself through csf.blocklists (ConfigServer Security & Firewall).
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

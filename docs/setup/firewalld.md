@@ -1,6 +1,6 @@
 # firewalld
 
-For Red Hat, Rocky, Alma and Fedora servers: two firewalld ipsets bound to the drop zone, refreshed hourly without a reload.
+Two ipsets bound to the drop zone on Red Hat, Rocky, Alma and Fedora servers, refreshed hourly without a reload.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

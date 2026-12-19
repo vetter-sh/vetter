@@ -1,6 +1,6 @@
 # MikroTik
 
-RouterOS fetches the .rsc script form of the list and imports it hourly.
+Fetches the list as a RouterOS script and imports it hourly.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

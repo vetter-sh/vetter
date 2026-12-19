@@ -4,26 +4,26 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Firewalls and routers
 
-- [Palo Alto](https://vetter.sh/setup/palo-alto/): PAN-OS reads the list as an external dynamic list and refreshes it itself.
-- [FortiGate](https://vetter.sh/setup/fortigate/): FortiOS reads the list as an external threat feed (IP address connector).
-- [pfSense](https://vetter.sh/setup/pfsense/): pfSense loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
-- [OPNsense](https://vetter.sh/setup/opnsense/): OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
-- [UniFi](https://vetter.sh/setup/unifi/): UniFi gateways load the plain .v4.txt and .v6.txt lists as Network Lists, refreshed daily.
-- [SonicWall](https://vetter.sh/setup/sonicwall/): SonicOS 7 loads the plain .v4.txt list as a Dynamic External Address Group.
-- [GL.iNet](https://vetter.sh/setup/glinet/): GL.iNet routers (firmware 4.x) add Vetter through the banIP plug-in with one command, refreshed hourly.
-- [MikroTik](https://vetter.sh/setup/mikrotik/): RouterOS fetches the .rsc script form of the list and imports it hourly.
+- [Palo Alto](https://vetter.sh/setup/palo-alto/): Reads the list as an external dynamic list and refreshes it on its own.
+- [FortiGate](https://vetter.sh/setup/fortigate/): Reads the list as an external threat feed (IP address connector).
+- [pfSense](https://vetter.sh/setup/pfsense/): Loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
+- [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it on a schedule.
+- [UniFi](https://vetter.sh/setup/unifi/): Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
+- [SonicWall](https://vetter.sh/setup/sonicwall/): Loads the plain .v4.txt list as a Dynamic External Address Group on SonicOS 7.
+- [GL.iNet](https://vetter.sh/setup/glinet/): One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
+- [MikroTik](https://vetter.sh/setup/mikrotik/): Fetches the list as a RouterOS script and imports it hourly.
 
 ## Edge and CDN
 
-- [Cloudflare](https://vetter.sh/setup/cloudflare/): Blocks listed addresses at Cloudflare's edge, before they reach your server, using an account IP list and a WAF custom rule.
+- [Cloudflare](https://vetter.sh/setup/cloudflare/): Blocks listed addresses at the edge, before they reach your server, using an account IP list and a WAF custom rule.
 
 ## Linux servers
 
-- [nftables](https://vetter.sh/setup/nftables/): For hosts or routers using nftables: two interval sets, refreshed hourly in one transaction.
-- [firewalld](https://vetter.sh/setup/firewalld/): For Red Hat, Rocky, Alma and Fedora servers: two firewalld ipsets bound to the drop zone, refreshed hourly without a reload.
-- [ipset](https://vetter.sh/setup/ipset/): For plain iptables hosts (and EdgeRouters): load the list into ipset sets and drop matches.
-- [CSF](https://vetter.sh/setup/csf/): ConfigServer Security & Firewall downloads the list itself via csf.blocklists.
-- [fail2ban](https://vetter.sh/setup/fail2ban/): Keep fail2ban and add Vetter next to it with nftables or ipset: known attackers are dropped, new ones still get banned.
+- [nftables](https://vetter.sh/setup/nftables/): Two interval sets on hosts or routers, refreshed hourly in one transaction.
+- [firewalld](https://vetter.sh/setup/firewalld/): Two ipsets bound to the drop zone on Red Hat, Rocky, Alma and Fedora servers, refreshed hourly without a reload.
+- [ipset](https://vetter.sh/setup/ipset/): Loads the list into ipset sets and drops matches on plain iptables hosts and EdgeRouters.
+- [CSF](https://vetter.sh/setup/csf/): Downloads the list itself through csf.blocklists (ConfigServer Security & Firewall).
+- [fail2ban](https://vetter.sh/setup/fail2ban/): Keep it and add Vetter alongside through nftables or ipset. Known attackers are dropped, and new ones still get banned.
 
 ## Web servers
 

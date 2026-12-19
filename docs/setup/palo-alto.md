@@ -1,6 +1,6 @@
 # Palo Alto
 
-PAN-OS reads the list as an external dynamic list and refreshes it itself.
+Reads the list as an external dynamic list and refreshes it on its own.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

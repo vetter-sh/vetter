@@ -1,6 +1,6 @@
 # OPNsense
 
-OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
+Loads the list as a URL Table alias and refreshes it on a schedule.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

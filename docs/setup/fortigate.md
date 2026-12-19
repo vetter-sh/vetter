@@ -1,6 +1,6 @@
 # FortiGate
 
-FortiOS reads the list as an external threat feed (IP address connector).
+Reads the list as an external threat feed (IP address connector).
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

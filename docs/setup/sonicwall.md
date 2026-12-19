@@ -1,6 +1,6 @@
 # SonicWall
 
-SonicOS 7 loads the plain .v4.txt list as a Dynamic External Address Group.
+Loads the plain .v4.txt list as a Dynamic External Address Group on SonicOS 7.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

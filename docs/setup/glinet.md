@@ -1,6 +1,6 @@
 # GL.iNet
 
-GL.iNet routers (firmware 4.x) add Vetter through the banIP plug-in with one command, refreshed hourly.
+One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

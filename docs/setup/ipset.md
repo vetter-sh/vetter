@@ -1,6 +1,6 @@
 # ipset
 
-For plain iptables hosts (and EdgeRouters): load the list into ipset sets and drop matches.
+Loads the list into ipset sets and drops matches on plain iptables hosts and EdgeRouters.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

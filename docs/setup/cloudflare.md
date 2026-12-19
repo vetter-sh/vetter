@@ -1,6 +1,6 @@
 # Cloudflare
 
-Blocks listed addresses at Cloudflare's edge, before they reach your server, using an account IP list and a WAF custom rule.
+Blocks listed addresses at the edge, before they reach your server, using an account IP list and a WAF custom rule.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 
