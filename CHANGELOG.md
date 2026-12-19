@@ -4,7 +4,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 
 ## 2026-12-19
 
-- New guide: GL.iNet routers (firmware 4.x, banIP plug-in).
+- New guide: GL.iNet routers (firmware 4.x, banIP plug-in), with a one-line install script (`scripts/glinet.sh`).
 - New guide: firewalld (Red Hat, Rocky, Alma, Fedora). New page: why DNS filters (Pi-hole, AdGuard Home, NextDNS) and Vetter do different jobs.
 - vetter.sh launched (open to search engines). New guide: using Vetter alongside fail2ban.
 - Setup guides moved to the website, with steps, checks and common problems: https://vetter.sh/setup/. The files in `docs/setup/` now point there.

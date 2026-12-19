@@ -10,7 +10,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [OPNsense](https://vetter.sh/setup/opnsense/): OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
 - [UniFi](https://vetter.sh/setup/unifi/): UniFi gateways load the plain .v4.txt and .v6.txt lists as Network Lists, refreshed daily.
 - [SonicWall](https://vetter.sh/setup/sonicwall/): SonicOS 7 loads the plain .v4.txt list as a Dynamic External Address Group.
-- [GL.iNet](https://vetter.sh/setup/glinet/): GL.iNet routers (firmware 4.x) load the plain lists through the banIP plug-in and refresh them hourly.
+- [GL.iNet](https://vetter.sh/setup/glinet/): GL.iNet routers (firmware 4.x) add Vetter through the banIP plug-in with one command, refreshed hourly.
 - [MikroTik](https://vetter.sh/setup/mikrotik/): RouterOS fetches the .rsc script form of the list and imports it hourly.
 
 ## Edge and CDN
