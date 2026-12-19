@@ -1,6 +1,6 @@
 # pfSense
 
-pfSense loads the list as a URL Table alias and refreshes it on a schedule.
+pfSense loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

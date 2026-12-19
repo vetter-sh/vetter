@@ -6,7 +6,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Palo Alto](https://vetter.sh/setup/palo-alto/): PAN-OS reads the list as an external dynamic list and refreshes it itself.
 - [FortiGate](https://vetter.sh/setup/fortigate/): FortiOS reads the list as an external threat feed (IP address connector).
-- [pfSense](https://vetter.sh/setup/pfsense/): pfSense loads the list as a URL Table alias and refreshes it on a schedule.
+- [pfSense](https://vetter.sh/setup/pfsense/): pfSense loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
 - [OPNsense](https://vetter.sh/setup/opnsense/): OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
 - [UniFi](https://vetter.sh/setup/unifi/): UniFi gateways load the plain .v4.txt and .v6.txt lists as Network Lists, refreshed daily.
 - [SonicWall](https://vetter.sh/setup/sonicwall/): SonicOS 7 loads the plain .v4.txt list as a Dynamic External Address Group.
