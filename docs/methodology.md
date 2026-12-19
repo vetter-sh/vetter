@@ -37,6 +37,7 @@ Some signals are deliberately weak or ignored on their own:
 - private, reserved and other non-public addresses
 - CDN and proxy networks, including Cloudflare's published ranges
 - search engine crawlers and major platforms (for example Google, Apple, Meta)
+- internet research scanners (for example Shodan, Censys, Shadowserver), identified by network and reverse DNS
 - large shared egress networks where one address stands for thousands of users (enterprise security proxies, satellite internet)
 - our own infrastructure
 
