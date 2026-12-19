@@ -4,6 +4,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 
 ## 2026-12-19
 
+- Setup guides moved to the website, with steps, checks and common problems: https://vetter.sh/setup/. The files in `docs/setup/` now point there.
 - Setup guide for SonicWall (SonicOS 7 dynamic address groups).
 - Plain one-family files for UniFi and similar devices: `vetter-all-{7d,30d,90d}.v4.txt` and `.v6.txt`.
 - Palo Alto Networks external dynamic list format: `vetter-all-{7d,30d,90d}.edl.txt`.

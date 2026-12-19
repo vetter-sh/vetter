@@ -24,11 +24,13 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json)
 
 ## Setup guides
 
-- **Firewalls and routers:** [Palo Alto](docs/setup/palo-alto.md) · [FortiGate](docs/setup/fortigate.md) · [pfSense](docs/setup/pfsense.md) · [OPNsense](docs/setup/opnsense.md) · [UniFi](docs/setup/unifi.md) · [SonicWall](docs/setup/sonicwall.md) · [MikroTik](docs/setup/mikrotik.md)
-- **Edge / CDN:** [Cloudflare](docs/setup/cloudflare.md)
-- **Linux servers:** [nftables](docs/setup/nftables.md) · [ipset](docs/setup/ipset.md) · [CSF](docs/setup/csf.md)
-- **Web servers:** [nginx](docs/setup/nginx.md) · [Apache](docs/setup/apache.md)
-- **Applications:** [Discourse](docs/setup/discourse.md)
+Step-by-step guides live on the website: **https://vetter.sh/setup/**
+
+- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
+- **Edge and CDN:** [Cloudflare](https://vetter.sh/setup/cloudflare/)
+- **Linux servers:** [nftables](https://vetter.sh/setup/nftables/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/)
+- **Web servers:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/)
+- **Applications:** [Discourse](https://vetter.sh/setup/discourse/)
 
 ## The lists
 

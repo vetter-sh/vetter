@@ -84,7 +84,7 @@ New categories may be added. Treat unknown values as plain attack evidence.
 
 ## `.rsc` (MikroTik RouterOS)
 
-A RouterOS script for `/import`. It loads all entries into the address list `vetter-new` with `timeout=3d` (kept in memory, so hourly updates don't write to flash), then removes the old `vetter` list and renames `vetter-new` to `vetter`. IPv4 and IPv6 are handled in the same file. See [setup/mikrotik.md](setup/mikrotik.md).
+A RouterOS script for `/import`. It loads all entries into the address list `vetter-new` with `timeout=3d` (kept in memory, so hourly updates don't write to flash), then removes the old `vetter` list and renames `vetter-new` to `vetter`. IPv4 and IPv6 are handled in the same file. See [vetter.sh/setup/mikrotik](https://vetter.sh/setup/mikrotik/).
 
 ## `.edl.txt` (Palo Alto Networks)
 
@@ -97,7 +97,7 @@ The same addresses in the external dynamic list format PAN-OS documents: one ent
 
 ## `.v4.txt` and `.v6.txt` (plain, one family)
 
-The same addresses as the `.txt`, split by address family, with no comment lines: bare addresses, one per line. Made for devices that take one family per list and don't skip comments, such as UniFi Network Lists and SonicWall dynamic groups. See [setup/unifi.md](setup/unifi.md) and [setup/sonicwall.md](setup/sonicwall.md).
+The same addresses as the `.txt`, split by address family, with no comment lines: bare addresses, one per line. Made for devices that take one family per list and don't skip comments, such as UniFi Network Lists and SonicWall dynamic groups. See [vetter.sh/setup/unifi](https://vetter.sh/setup/unifi/) and [vetter.sh/setup/sonicwall](https://vetter.sh/setup/sonicwall/).
 
 ```
 192.0.2.10
