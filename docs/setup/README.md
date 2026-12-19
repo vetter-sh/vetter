@@ -19,6 +19,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Linux servers
 
 - [nftables](https://vetter.sh/setup/nftables/): For hosts or routers using nftables: two interval sets, refreshed hourly in one transaction.
+- [firewalld](https://vetter.sh/setup/firewalld/): For Red Hat, Rocky, Alma and Fedora servers: two firewalld ipsets bound to the drop zone, refreshed hourly without a reload.
 - [ipset](https://vetter.sh/setup/ipset/): For plain iptables hosts (and EdgeRouters): load the list into ipset sets and drop matches.
 - [CSF](https://vetter.sh/setup/csf/): ConfigServer Security & Firewall downloads the list itself via csf.blocklists.
 - [fail2ban](https://vetter.sh/setup/fail2ban/): Keep fail2ban and add Vetter next to it with nftables or ipset: known attackers are dropped, new ones still get banned.
@@ -31,5 +32,9 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Applications
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
+
+## Not a fit
+
+- [Pi-hole, AdGuard Home and NextDNS](https://vetter.sh/setup/dns-filters/): Why DNS filters can't use an IP blocklist, and what to use alongside them.
 
 If a guide doesn't work on your version, please [open an issue](https://github.com/vetter-sh/vetter/issues/new?template=docs-problem.yml).
