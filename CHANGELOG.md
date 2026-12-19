@@ -1,0 +1,14 @@
+# Changelog
+
+Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
+
+## 2026-12-19
+
+- Palo Alto Networks external dynamic list format: `vetter-all-{7d,30d,90d}.edl.txt`.
+
+## 2026-12-18
+
+- Lists served from `https://vetter.sh/lists/`, rebuilt hourly.
+- Formats: `.txt` for every list; `.json` and MikroTik `.rsc` for the `all` lists.
+- Category lists: `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`.
+- Windows: `7d`, `30d`, `90d`.

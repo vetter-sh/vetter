@@ -1,0 +1,106 @@
+# List formats
+
+All lists live under `https://vetter.sh/lists/` and are rebuilt every hour. File names follow:
+
+```
+vetter-<scope>-<window>.<ext>
+```
+
+- **scope**: `all`, `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`
+- **window**: `7d`, `30d`, `90d`
+- **ext**: `txt` for every scope; `json`, `rsc` and `edl.txt` for `all` only
+
+Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file. Within a list, entries are ordered by score, highest first. A list holds at most 10,000 entries.
+
+## `.txt`
+
+```
+# Vetter IP blocklist - vetter-all-7d
+# Generated 2026-12-19T14:06:24Z UTC - 2057 entries
+# Attackers observed in traffic monitored by StackLinux. https://vetter.sh
+# Free for use on your own systems. No resale or republishing. No warranty. Terms: https://vetter.sh/terms.html
+192.0.2.10
+198.51.100.7
+2001:db8::25
+```
+
+- UTF-8, LF line endings, one address per line.
+- Lines starting with `#` are comments. The four header lines are always present; keep them if you store the file.
+- To get bare addresses: `grep -v '^#' vetter-all-7d.txt`
+- IPv4 only: `grep -v -e '^#' -e ':'`; IPv6 only: `grep -v '^#' | grep ':'`
+
+## `.json`
+
+```json
+{
+  "generated": "2026-12-19T14:06:24Z",
+  "window": "7d",
+  "count": 2057,
+  "source": "https://vetter.sh",
+  "terms": "Free for use on your own systems. No resale or republishing. No warranty. https://vetter.sh/terms.html",
+  "entries": [
+    {
+      "ip": "192.0.2.10",
+      "score": 3771.6,
+      "categories": ["generic", "waf", "wordpress"],
+      "hits": 430,
+      "first_seen": "2026-12-17T21:00:00Z",
+      "last_seen": "2026-12-19T13:00:00Z",
+      "asn": "64500",
+      "as_name": "EXAMPLE HOSTING LTD",
+      "country": "NL",
+      "network": "hosting"
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `ip` | IPv4 or IPv6 address |
+| `score` | Strength of the evidence in this window. Higher is worse. Not comparable across windows. |
+| `categories` | What it was seen doing (see below) |
+| `hits` | Events recorded in this window |
+| `first_seen`, `last_seen` | UTC, to the hour |
+| `asn`, `as_name` | Origin network, as a string; may be `null` |
+| `country` | ISO 3166-1 alpha-2 code of the network; may be `null` |
+| `network` | `hosting`, `residential` or `unknown`, inferred from the network name |
+
+Categories:
+
+| Value | Meaning |
+|---|---|
+| `wordpress`, `magento`, `joomla`, `drupal` | Requests to that platform's login, admin or known-vulnerable paths |
+| `generic` | Probes for files that are never public: `.env`, `.git`, backups, shells, config files |
+| `waf` | Requests matching web application firewall attack signatures (SQL injection, XSS, path traversal, remote code execution and similar) |
+| `ratelimit` | Hit rate limits on login or sensitive endpoints |
+| `ssh` | SSH login brute force |
+| `mail` | SMTP, POP3 or IMAP login brute force |
+| `login` | Brute force on FTP, control panels or password-protected areas |
+| `portscan` | Port scanning |
+| `repeat` | Blocked repeatedly over time by server firewalls |
+
+New categories may be added. Treat unknown values as plain attack evidence.
+
+## `.rsc` (MikroTik RouterOS)
+
+A RouterOS script for `/import`. It loads all entries into the address list `vetter-new` with `timeout=3d` (kept in memory, so hourly updates don't write to flash), then removes the old `vetter` list and renames `vetter-new` to `vetter`. IPv4 and IPv6 are handled in the same file. See [setup/mikrotik.md](setup/mikrotik.md).
+
+## `.edl.txt` (Palo Alto Networks)
+
+The same addresses in the external dynamic list format PAN-OS documents: one entry per line, no whole-line comments. The notice is an inline comment on the first entry:
+
+```
+192.0.2.10 # Vetter (vetter.sh) 7d list, 2026-12-19T14:06:24Z UTC. Free for use on your own systems, no resale. Terms: https://vetter.sh/terms.html
+198.51.100.7
+```
+
+## `stats.json`
+
+List sizes and category counts for every window, plus `data_days` (how many days of history the lists are built from). Useful for monitoring.
+
+## Stability
+
+File names, URL paths and the fields above are stable. Changes are announced in [CHANGELOG.md](../CHANGELOG.md) before anything is removed or renamed.
+
+Addresses in the examples on this page are from the documentation ranges (RFC 5737, RFC 3849, RFC 5398), not real entries.

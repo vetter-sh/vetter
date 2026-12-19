@@ -1,0 +1,35 @@
+name: False positive
+description: An address is listed and shouldn't be. Issues are public; use delist@vetter.sh to keep it private.
+title: "False positive: "
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are **public**. If you'd rather not post the address here, email delist@vetter.sh instead.
+        Check the address at https://vetter.sh/#check first.
+  - type: input
+    id: address
+    attributes:
+      label: Address
+      placeholder: 192.0.2.10
+    validations:
+      required: true
+  - type: dropdown
+    id: lists
+    attributes:
+      label: Which lists is it on?
+      multiple: true
+      options: ["all", "wordpress", "magento", "joomla", "drupal", "ssh", "mail", "portscan", "not sure"]
+  - type: textarea
+    id: about
+    attributes:
+      label: Who uses this address?
+      description: The network, service or organisation it belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: What might have caused it?
+      description: Anything you've found or fixed, for example a compromised site or a misbehaving script.

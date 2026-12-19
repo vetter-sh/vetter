@@ -1,0 +1,23 @@
+name: Setup or docs problem
+description: A setup guide doesn't work, or the docs are wrong or unclear.
+labels: ["docs"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: ["CSF", "pfSense", "OPNsense", "ipset", "nftables", "nginx", "Apache", "Cloudflare", "MikroTik", "FortiGate", "Palo Alto", "Discourse", "Other / general docs"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: e.g. pfSense 2.8.1, RouterOS 7.24
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and any error message.
+    validations:
+      required: true
