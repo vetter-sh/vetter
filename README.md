@@ -24,7 +24,7 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json)
 
 ## Setup guides
 
-- **Firewalls and routers:** [Palo Alto](docs/setup/palo-alto.md) · [FortiGate](docs/setup/fortigate.md) · [pfSense](docs/setup/pfsense.md) · [OPNsense](docs/setup/opnsense.md) · [UniFi](docs/setup/unifi.md) · [MikroTik](docs/setup/mikrotik.md)
+- **Firewalls and routers:** [Palo Alto](docs/setup/palo-alto.md) · [FortiGate](docs/setup/fortigate.md) · [pfSense](docs/setup/pfsense.md) · [OPNsense](docs/setup/opnsense.md) · [UniFi](docs/setup/unifi.md) · [SonicWall](docs/setup/sonicwall.md) · [MikroTik](docs/setup/mikrotik.md)
 - **Edge / CDN:** [Cloudflare](docs/setup/cloudflare.md)
 - **Linux servers:** [nftables](docs/setup/nftables.md) · [ipset](docs/setup/ipset.md) · [CSF](docs/setup/csf.md)
 - **Web servers:** [nginx](docs/setup/nginx.md) · [Apache](docs/setup/apache.md)
@@ -70,7 +70,7 @@ The `all` lists are the union of everything, including web application firewall 
 | `.json` | Scripts and dashboards. Adds score, categories, hit count, first/last seen, ASN, network name, country |
 | `.rsc` | MikroTik RouterOS `/import` script |
 | `.edl.txt` | Palo Alto Networks external dynamic lists (no comment lines) |
-| `.v4.txt` / `.v6.txt` | UniFi Network Lists and other devices that take one address family per list, bare addresses only |
+| `.v4.txt` / `.v6.txt` | UniFi Network Lists, SonicWall dynamic groups and other devices that take one address family per list, bare addresses only |
 
 `https://vetter.sh/lists/stats.json` has list sizes and category counts.
 

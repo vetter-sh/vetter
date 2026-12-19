@@ -97,7 +97,7 @@ The same addresses in the external dynamic list format PAN-OS documents: one ent
 
 ## `.v4.txt` and `.v6.txt` (plain, one family)
 
-The same addresses as the `.txt`, split by address family, with no comment lines: bare addresses, one per line. Made for devices that take one family per list and don't skip comments, such as UniFi Network Lists. See [setup/unifi.md](setup/unifi.md).
+The same addresses as the `.txt`, split by address family, with no comment lines: bare addresses, one per line. Made for devices that take one family per list and don't skip comments, such as UniFi Network Lists and SonicWall dynamic groups. See [setup/unifi.md](setup/unifi.md) and [setup/sonicwall.md](setup/sonicwall.md).
 
 ```
 192.0.2.10

@@ -9,6 +9,7 @@ Point your firewall at a list URL. It refreshes itself; nothing to install.
 - [pfSense](pfsense.md): pfSense loads the list as a URL Table alias and refreshes it on a schedule.
 - [OPNsense](opnsense.md): OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
 - [UniFi](unifi.md): UniFi gateways load the plain `.v4.txt` and `.v6.txt` lists as Network Lists, refreshed daily.
+- [SonicWall](sonicwall.md): SonicOS 7 loads the plain `.v4.txt` list as a Dynamic External Address Group.
 - [MikroTik](mikrotik.md): RouterOS fetches the `.rsc` script form of the list and imports it hourly.
 
 ## Edge / CDN
