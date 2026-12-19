@@ -3,9 +3,9 @@
 The [discourse-vetter](https://github.com/haydenjames/discourse-vetter) plugin checks new sign-ups against IP lists.
 
 ```text
-Admin › Plugins › Vetter › IP lists › Add list
-  URL:  https://vetter.sh/lists/vetter-all-7d.txt
-  Tier: review
+Admin › Plugins › Vetter › IP lists
+  vetter review blocklist urls:  add https://vetter.sh/lists/vetter-all-7d.txt
+  Save
 ```
 
 The discourse-vetter plugin checks new sign-ups against the list and holds matches for review.

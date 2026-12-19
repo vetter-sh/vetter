@@ -3,7 +3,8 @@
 FortiOS reads the list as an external threat feed (IP address connector).
 
 ```text
-Security Fabric › External Connectors › Create New › IP Address
+Security Fabric › External Connectors › Create New
+  Threat Feeds › IP Address
   Name:          Vetter
   URI:           https://vetter.sh/lists/vetter-all-7d.txt
   Refresh rate:  60 minutes

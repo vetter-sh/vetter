@@ -4,10 +4,11 @@ Blocks listed addresses at Cloudflare's edge, before they reach your server, usi
 
 ```sh
 # once, in the Cloudflare dashboard:
-#   Manage Account › Configurations › Lists › Create list
-#     Name: vetter   Type: IP
-#   Security › WAF › Custom rules › Create rule
-#     (ip.src in $vetter)  →  Block
+#   Manage account › Configurations › Lists › Create IP list
+#     Name: vetter
+#   Your domain › Security › Security rules › Create rule › Custom rules
+#     Name: Vetter list: block
+#     Expression: (ip.src in $vetter)   Action: Block
 
 # hourly from cron, with an API token that can edit account filter lists:
 curl -fsS https://vetter.sh/lists/vetter-all-7d.txt | grep -v '^#' \
@@ -18,7 +19,7 @@ curl -fsS https://vetter.sh/lists/vetter-all-7d.txt | grep -v '^#' \
       -H "Content-Type: application/json" --data @-
 ```
 
-Attackers are stopped at Cloudflare's edge and never reach your server. The PUT replaces the whole list in one step. The free plan's single list holds 10,000 entries, enough for the 7-day list.
+Attackers are stopped at Cloudflare's edge and never reach your server. The PUT replaces the whole list in one step. All IP lists in an account share 10,000 entries on non-Enterprise plans, so the 7-day list fits. Place the rule first, or after rules that only allow verified bots and your own integrations.
 
 ## Choosing a list
 
