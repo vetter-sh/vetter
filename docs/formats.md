@@ -76,7 +76,7 @@ Categories:
 | `ratelimit` | Hit rate limits on login or sensitive endpoints |
 | `ssh` | SSH login brute force |
 | `mail` | SMTP, POP3 or IMAP login brute force |
-| `login` | Brute force on FTP, control panels or password-protected areas |
+| `login` | Brute force on FTP, telnet, control panels or password-protected areas |
 | `portscan` | Port scanning |
 | `repeat` | Blocked repeatedly over time by server firewalls |
 
