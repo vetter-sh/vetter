@@ -21,6 +21,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [nftables](https://vetter.sh/setup/nftables/): For hosts or routers using nftables: two interval sets, refreshed hourly in one transaction.
 - [ipset](https://vetter.sh/setup/ipset/): For plain iptables hosts (and EdgeRouters): load the list into ipset sets and drop matches.
 - [CSF](https://vetter.sh/setup/csf/): ConfigServer Security & Firewall downloads the list itself via csf.blocklists.
+- [fail2ban](https://vetter.sh/setup/fail2ban/): Keep fail2ban and add Vetter next to it with nftables or ipset: known attackers are dropped, new ones still get banned.
 
 ## Web servers
 
