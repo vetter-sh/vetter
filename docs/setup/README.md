@@ -8,6 +8,7 @@ Point your firewall at a list URL. It refreshes itself; nothing to install.
 - [FortiGate](fortigate.md): FortiOS reads the list as an external threat feed (IP address connector).
 - [pfSense](pfsense.md): pfSense loads the list as a URL Table alias and refreshes it on a schedule.
 - [OPNsense](opnsense.md): OPNsense loads the list as a URL Table alias and refreshes it on a schedule.
+- [UniFi](unifi.md): UniFi gateways load the plain `.v4.txt` and `.v6.txt` lists as Network Lists, refreshed daily.
 - [MikroTik](mikrotik.md): RouterOS fetches the `.rsc` script form of the list and imports it hourly.
 
 ## Edge / CDN
@@ -17,7 +18,7 @@ Point your firewall at a list URL. It refreshes itself; nothing to install.
 ## Linux servers
 
 - [nftables](nftables.md): For hosts or routers using nftables: two interval sets, refreshed hourly in one transaction.
-- [ipset](ipset.md): For plain iptables hosts: load the list into ipset sets and drop matches.
+- [ipset](ipset.md): For plain iptables hosts (and EdgeRouters): load the list into ipset sets and drop matches.
 - [CSF](csf.md): ConfigServer Security & Firewall downloads the list itself via `csf.blocklists`.
 
 ## Web servers

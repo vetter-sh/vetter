@@ -19,7 +19,7 @@ iptables  -I INPUT -m set --match-set vetter4 src -j DROP
 ip6tables -I INPUT -m set --match-set vetter6 src -j DROP
 ```
 
-Run the refresh part from cron every hour. The swap replaces the whole list at once, so there is never a gap.
+Run the refresh part from cron every hour. The swap replaces the whole list at once, so there is never a gap. On an EdgeRouter, create firewall groups named `vetter4` (network-group) and `vetter6` (ipv6-network-group), use them in your WAN drop rules instead of the iptables lines, and run the refresh part from the task scheduler. EdgeOS keeps these groups as ipsets of the same name.
 
 ## Choosing a list
 

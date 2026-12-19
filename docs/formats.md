@@ -8,9 +8,9 @@ vetter-<scope>-<window>.<ext>
 
 - **scope**: `all`, `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`
 - **window**: `7d`, `30d`, `90d`
-- **ext**: `txt` for every scope; `json`, `rsc` and `edl.txt` for `all` only
+- **ext**: `txt` for every scope; `json`, `rsc`, `edl.txt`, `v4.txt` and `v6.txt` for `all` only
 
-Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file. Within a list, entries are ordered by score, highest first. A list holds at most 10,000 entries.
+Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first. A list holds at most 10,000 entries.
 
 ## `.txt`
 
@@ -92,6 +92,15 @@ The same addresses in the external dynamic list format PAN-OS documents: one ent
 
 ```
 192.0.2.10 # Vetter (vetter.sh) 7d list, 2026-12-19T14:06:24Z UTC. Free for use on your own systems, no resale. Terms: https://vetter.sh/terms.html
+198.51.100.7
+```
+
+## `.v4.txt` and `.v6.txt` (plain, one family)
+
+The same addresses as the `.txt`, split by address family, with no comment lines: bare addresses, one per line. Made for devices that take one family per list and don't skip comments, such as UniFi Network Lists. See [setup/unifi.md](setup/unifi.md).
+
+```
+192.0.2.10
 198.51.100.7
 ```
 
