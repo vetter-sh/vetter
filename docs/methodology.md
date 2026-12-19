@@ -25,7 +25,7 @@ What does **not** count: our own policy blocks. Blocking a country, a network or
 
 ## Scoring
 
-Each event type carries points according to how strong the evidence is. A request for a web shell or a SQL injection attempt is strong; a single `GET` of a login page is weak. Repeats add to the score with diminishing returns, and an address seen attacking several monitored targets is weighted up. An address is listed when its score in the window passes a fixed threshold, and each list is ordered by score.
+Each event type carries points according to how strong the evidence is. A request for a web shell or a SQL injection attempt is strong; a single `GET` of a login page is weak. Repeats add to the score with diminishing returns, and an address seen attacking several monitored targets is weighted up. An address is listed when its score in the window passes a fixed threshold, and each list is ordered by score. The exact points and threshold aren't published, so attackers can't learn how to stay just below them.
 
 Some signals are deliberately weak or ignored on their own:
 

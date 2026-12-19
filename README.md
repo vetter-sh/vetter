@@ -6,7 +6,7 @@ Vetter lists addresses caught probing websites built on WordPress, Magento, Joom
 
 Website: **https://vetter.sh** · Check an IP address: https://vetter.sh/#check
 
-This repository holds the documentation, setup guides and policies. The lists themselves are served only from `https://vetter.sh/lists/`; there are no copies here.
+This repository holds the documentation, setup guides and policies. The lists themselves are served only from `https://vetter.sh/lists/`; there are no copies here. The code that collects and scores attacks stays private, so attackers can't learn how to avoid being listed.
 
 ## Quick start
 
