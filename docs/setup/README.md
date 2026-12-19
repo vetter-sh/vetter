@@ -47,4 +47,6 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - **Drupal**: A module that protects the login and registration forms.
 - **OpenWrt 23.05 and later**: Vetter as a feed for the current banIP (1.x).
 
+Using something that isn't listed? Email contact@vetter.sh with what you run, and we'll look at adding it.
+
 If a guide doesn't work on your version, please [open an issue](https://github.com/vetter-sh/vetter/issues/new?template=docs-problem.yml).
