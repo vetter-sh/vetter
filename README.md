@@ -24,7 +24,11 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json)
 
 ## Setup guides
 
-[CSF](docs/setup/csf.md) · [pfSense](docs/setup/pfsense.md) · [OPNsense](docs/setup/opnsense.md) · [ipset](docs/setup/ipset.md) · [nftables](docs/setup/nftables.md) · [nginx](docs/setup/nginx.md) · [Apache](docs/setup/apache.md) · [Cloudflare](docs/setup/cloudflare.md) · [MikroTik](docs/setup/mikrotik.md) · [FortiGate](docs/setup/fortigate.md) · [Palo Alto](docs/setup/palo-alto.md) · [Discourse](docs/setup/discourse.md)
+- **Linux servers:** [CSF](docs/setup/csf.md) · [nftables](docs/setup/nftables.md) · [ipset](docs/setup/ipset.md)
+- **Web servers:** [nginx](docs/setup/nginx.md) · [Apache](docs/setup/apache.md)
+- **Edge / CDN:** [Cloudflare](docs/setup/cloudflare.md)
+- **Firewalls and routers:** [pfSense](docs/setup/pfsense.md) · [OPNsense](docs/setup/opnsense.md) · [MikroTik](docs/setup/mikrotik.md) · [FortiGate](docs/setup/fortigate.md) · [Palo Alto](docs/setup/palo-alto.md)
+- **Applications:** [Discourse](docs/setup/discourse.md)
 
 ## The lists
 
