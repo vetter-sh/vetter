@@ -4,7 +4,7 @@ How an address gets on a Vetter list, and how it comes off.
 
 ## Where the data comes from
 
-Vetter is built from attackers observed in traffic monitored by StackLinux. Two kinds of evidence are collected every hour:
+Vetter is built from attackers observed in traffic monitored by [StackLinux](https://stacklinux.com). Two kinds of evidence are collected every hour:
 
 - **Web traffic** at the edge: requests blocked by web application firewall attack signatures, requests for exploit and probe paths, and rate-limit hits.
 - **Server firewalls and login-failure detection**: SSH, mail, FTP and control-panel brute force, port scans and web server security-module blocks.
