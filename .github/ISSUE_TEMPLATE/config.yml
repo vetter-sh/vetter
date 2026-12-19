@@ -3,6 +3,6 @@ contact_links:
   - name: Ask for removal privately
     url: https://github.com/vetter-sh/vetter/blob/main/docs/delisting.md
     about: How to ask by email (delist@vetter.sh) if you'd rather not post your address in public.
-  - name: Check an address
+  - name: Check an IP address
     url: https://vetter.sh/#check
     about: See whether an address is listed, why, and when it was last seen.

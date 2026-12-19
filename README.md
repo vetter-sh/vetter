@@ -4,7 +4,7 @@
 
 Vetter lists addresses caught probing websites built on WordPress, Magento, Joomla, Drupal and more, as well as brute-forcing SSH and mail services on the servers behind them. Point your firewall, web server or WAF at a list URL and it keeps itself current.
 
-Website: **https://vetter.sh** · Check an address: https://vetter.sh/#check
+Website: **https://vetter.sh** · Check an IP address: https://vetter.sh/#check
 
 This repository holds the documentation, setup guides and policies. The lists themselves are served only from `https://vetter.sh/lists/`; there are no copies here.
 
