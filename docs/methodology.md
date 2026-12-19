@@ -4,10 +4,11 @@ How an address gets on a Vetter list, and how it comes off.
 
 ## Where the data comes from
 
-Vetter is built from attackers observed in traffic monitored by [StackLinux](https://stacklinux.com). Two kinds of evidence are collected every hour:
+Vetter is built from attacks on infrastructure operated by [StackLinux](https://stacklinux.com): our own servers and websites, decoy servers and network sensors. Three kinds of evidence are collected every hour:
 
-- **Web traffic** at the edge: requests blocked by web application firewall attack signatures, requests for exploit and probe paths, and rate-limit hits.
+- **Websites**: requests blocked by web application firewall attack signatures, requests for exploit and probe paths, and rate-limit hits.
 - **Server firewalls and login-failure detection**: SSH, mail, FTP and control-panel brute force, port scans and web server security-module blocks.
+- **Decoys and sensors**: decoy servers and network sensors that offer nothing real, so only attackers and scanners have a reason to contact them.
 
 No third-party lists or user reports are imported. Every listed address was seen attacking directly.
 
@@ -21,16 +22,17 @@ Only attacks:
 - repeated login failures on SSH, mail, FTP and control panels
 - port scans
 
-What does **not** count: our own policy blocks. Blocking a country, a network or a user agent on a monitored site never lists an address on its own.
+What does **not** count: our own policy blocks. Blocking a country, a network or a user agent never lists an address on its own.
 
 ## Scoring
 
-Each event type carries points according to how strong the evidence is. A request for a web shell or a SQL injection attempt is strong; a single `GET` of a login page is weak. Repeats add to the score with diminishing returns, and an address seen attacking several monitored targets is weighted up. An address is listed when its score in the window passes a fixed threshold, and each list is ordered by score. The exact points and threshold aren't published, so attackers can't learn how to stay just below them.
+Each event type carries points according to how strong the evidence is. A request for a web shell or a SQL injection attempt is strong; a single `GET` of a login page is weak. Repeats add to the score with diminishing returns, and an address seen attacking several of our systems is weighted up. An address is listed when its score in the window passes a fixed threshold, and each list is ordered by score. The exact points and threshold aren't published, so attackers can't learn how to stay just below them.
 
 Some signals are deliberately weak or ignored on their own:
 
 - generic anomaly scores, which ordinary visitors with unusual URLs can trip
 - failed mail and control-panel logins from a home connection on a single target, which usually means someone's phone has an old password
+- a single login-failure block (SSH, mail, FTP, control panel) or web server security-module block: it counts only when it repeats, or when a second server sees the same address. Home and mobile addresses with only this kind of evidence need two servers.
 
 ## What is never listed
 
@@ -49,8 +51,12 @@ Home and mobile addresses change hands often. They appear only on the 7-day list
 
 Nothing is permanent. Each list covers a rolling window; once an address has not attacked for 7, 30 or 90 days, it falls off that list at the next hourly build. To have an address removed sooner, see [delisting.md](delisting.md).
 
+## Reports to AbuseIPDB
+
+Some listed addresses are also reported to [AbuseIPDB](https://www.abuseipdb.com/), so the networks they come from hear about them. A report names the attack type only, never which of our systems was attacked. Home and mobile addresses, and addresses seen only port scanning, are not reported.
+
 ## Limits
 
-- Vetter sees attacks on the infrastructure it monitors, not the whole internet. Use it alongside broader lists.
+- Vetter sees attacks on our own infrastructure, not the whole internet. Use it alongside broader lists.
 - Attackers rent and abandon addresses. An address that attacked last week may belong to someone else today. Start with the 7-day list and watch what it blocks.
 - The exact weights and thresholds are tuned over time and not published, so they can't be used to stay just under the line.

@@ -109,4 +109,4 @@ Vetter covers what we see. For wider coverage, add these well-known lists too:
 
 ## About
 
-Vetter is maintained by [Hayden James](https://haydenjames.io), a Linux systems administrator, and supported by [StackLinux](https://stacklinux.com), which provides the infrastructure and the traffic data behind it.
+Vetter is maintained by [Hayden James](https://haydenjames.io), a Linux systems administrator, and supported by [StackLinux](https://stacklinux.com), which provides the servers it runs on.

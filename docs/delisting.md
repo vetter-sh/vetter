@@ -20,6 +20,6 @@ Email is private. You can also open a [false positive issue](https://github.com/
 
 ## What happens next
 
-We check the events behind the listing. If it was a mistake, the address is removed at the next hourly build and excluded from then on. If the attacks were real and have stopped, we remove it and it stays off unless it attacks again.
+We check the events behind the listing. If it was a mistake, the address is removed at the next hourly build and excluded from then on, and we ask AbuseIPDB to remove the reports we sent about it. If the attacks were real and have stopped, we remove it and it stays off unless it attacks again.
 
 We don't charge for removal and never will.

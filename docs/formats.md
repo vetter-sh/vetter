@@ -17,7 +17,7 @@ Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same fi
 ```
 # Vetter IP blocklist - vetter-all-7d
 # Generated 2026-12-19T14:06:24Z UTC - 2057 entries
-# Attackers observed in traffic monitored by StackLinux. https://vetter.sh
+# Attackers seen on servers, websites and decoys operated by StackLinux. https://vetter.sh
 # Free for use on your own systems. No resale or republishing. No warranty. Terms: https://vetter.sh/terms.html
 192.0.2.10
 198.51.100.7
