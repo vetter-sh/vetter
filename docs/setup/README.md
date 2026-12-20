@@ -49,6 +49,10 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
 - [Graylog](https://vetter.sh/setup/graylog/): Loads the list as a lookup table that Graylog refreshes itself, so a pipeline rule marks messages from listed addresses.
 
+## Limited support
+
+- [Firewalla](https://vetter.sh/setup/firewalla/): Add the strongest 200 or 2,000 attackers as a target list and block it with one rule; Firewalla can't subscribe to a list URL yet.
+
 ## Not a fit
 
 - [Pi-hole, AdGuard Home and NextDNS](https://vetter.sh/setup/dns-filters/): Why DNS filters can't use an IP blocklist, and what to use alongside them.

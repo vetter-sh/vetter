@@ -14,13 +14,13 @@ Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same fi
 
 ## Strongest-entry files (`.topN.txt`)
 
-For devices and services with an item limit, the 7-day and 30-day `all` lists are also published as their strongest 1,000, 2,000, 5,000 and 10,000 entries:
+For devices and services with an item limit, the 7-day and 30-day `all` lists are also published as their strongest 200, 1,000, 2,000, 5,000 and 10,000 entries:
 
 ```
-vetter-all-<7d|30d>.top<1000|2000|5000|10000>.txt
+vetter-all-<7d|30d>.top<200|1000|2000|5000|10000>.txt
 ```
 
-Each file is exactly the first N lines of the full `.txt` list from the same build, so it holds the highest-scored addresses, not a sample. Same `.txt` format, header included. Examples: `vetter-all-7d.top10000.txt` for Cloudflare accounts on non-Enterprise plans (10,000 list items per account), `vetter-all-7d.top2000.txt` for devices limited to about 2,000 entries.
+Each file is exactly the first N lines of the full `.txt` list from the same build, so it holds the highest-scored addresses, not a sample. Same `.txt` format, header included. Examples: `vetter-all-7d.top10000.txt` for Cloudflare accounts on non-Enterprise plans (10,000 list items per account), `vetter-all-7d.top2000.txt` for devices limited to about 2,000 entries, `vetter-all-7d.top200.txt` for Firewalla's free plan.
 
 ## `.txt`
 
