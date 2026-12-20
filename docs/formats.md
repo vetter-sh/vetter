@@ -8,7 +8,7 @@ vetter-<scope>-<window>.<ext>
 
 - **scope**: `all`, `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`
 - **window**: `7d`, `30d`, `90d`
-- **ext**: `txt` for every scope; `json`, `rsc`, `edl.txt`, `v4.txt` and `v6.txt` for `all` only
+- **ext**: `txt` for every scope; `json`, `rsc`, `edl.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
 
 Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first. A list holds at most 10,000 entries.
 
@@ -93,6 +93,15 @@ The same addresses in the external dynamic list format PAN-OS documents: one ent
 ```
 192.0.2.10 # Vetter (vetter.sh) 7d list, 2026-12-19T14:06:24Z UTC. Free for use on your own systems, no resale. Terms: https://vetter.sh/terms.html
 198.51.100.7
+```
+
+## `.wazuh.txt` (Wazuh CDB list)
+
+The same addresses as a Wazuh 4.x CDB list: one `key:value` line per entry, no comments. The value is the entry's categories, so rules can match any listing (`address_match_key`) or one kind of attack (`address_match_key_value`). IPv6 keys are quoted, as Wazuh requires. See [vetter.sh/setup/wazuh](https://vetter.sh/setup/wazuh/).
+
+```
+192.0.2.10:ssh,portscan
+"2001:db8::1":wordpress
 ```
 
 ## `.v4.txt` and `.v6.txt` (plain, one family)

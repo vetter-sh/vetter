@@ -34,6 +34,10 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
 
+## Security monitoring
+
+- [Wazuh](https://vetter.sh/setup/wazuh/): Loads the list as a CDB list on the Wazuh manager, so a rule flags known attackers and active response can block them.
+
 ## Not a fit
 
 - [Pi-hole, AdGuard Home and NextDNS](https://vetter.sh/setup/dns-filters/): Why DNS filters can't use an IP blocklist, and what to use alongside them.

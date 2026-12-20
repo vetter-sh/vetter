@@ -31,6 +31,7 @@ Step-by-step guides live on the website: **https://vetter.sh/setup/**
 - **Linux servers:** [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
 - **Web servers:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/)
 - **Applications:** [Discourse](https://vetter.sh/setup/discourse/)
+- **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/)
 
 ## The lists
 

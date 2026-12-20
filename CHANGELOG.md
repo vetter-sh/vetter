@@ -2,6 +2,10 @@
 
 Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
 
+## 2026-12-20
+
+- New format: Wazuh CDB list, `vetter-all-{7d,30d,90d}.wazuh.txt`. New guide: Wazuh (4.x).
+
 ## 2026-12-19
 
 - New guide: GL.iNet routers (firmware 4.x, banIP plug-in), with a one-line install script (`scripts/glinet.sh`).
