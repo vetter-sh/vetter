@@ -16,6 +16,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Edge and CDN
 
 - [Cloudflare](https://vetter.sh/setup/cloudflare/): Blocks listed addresses at the edge, before they reach your server, using an account IP list and a WAF custom rule.
+- [AWS WAF](https://vetter.sh/setup/aws-waf/): Keeps two AWS WAF IP sets filled with the list, so a web ACL rule blocks listed addresses in front of CloudFront, load balancers and API Gateway.
 
 ## Linux servers
 
@@ -43,6 +44,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Wazuh](https://vetter.sh/setup/wazuh/): Loads the list as a CDB list on the Wazuh manager, so a rule flags known attackers and active response can block them.
 - [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
+- [Graylog](https://vetter.sh/setup/graylog/): Loads the list as a lookup table that Graylog refreshes itself, so a pipeline rule marks messages from listed addresses.
 
 ## Not a fit
 

@@ -5,6 +5,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 ## 2026-12-20
 
 - New guides: UFW, Postfix and Suricata.
+- New format: CSV with a header row, `vetter-all-{7d,30d,90d}.csv`. New guides: AWS WAF and Graylog.
 - New format: Wazuh CDB list, `vetter-all-{7d,30d,90d}.wazuh.txt`. New guide: Wazuh (4.x).
 - Lists are no longer capped at 10,000 entries. New strongest-entry files for devices with a size limit: `vetter-all-{7d,30d}.top{1000,2000,5000,10000}.txt`. The Cloudflare guide now uses `vetter-all-7d.top10000.txt`, and the nginx and Apache guides `vetter-all-30d.top10000.txt`.
 

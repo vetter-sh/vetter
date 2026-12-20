@@ -8,7 +8,7 @@ vetter-<scope>-<window>.<ext>
 
 - **scope**: `all`, `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`
 - **window**: `7d`, `30d`, `90d`
-- **ext**: `txt` for every scope; `json`, `rsc`, `edl.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
+- **ext**: `txt` for every scope; `json`, `csv`, `rsc`, `edl.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
 
 Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first. Lists hold every qualifying address in their window; there is no size limit.
 
@@ -112,6 +112,16 @@ The same addresses as a Wazuh 4.x CDB list: one `key:value` line per entry, no c
 ```
 192.0.2.10:ssh,portscan
 "2001:db8::1":wordpress
+```
+
+## `.csv` (table with a header row)
+
+The same addresses as a two-column CSV for tools that load a table from a URL, such as Graylog's DSV adapter. The first line names the columns; the categories are separated by spaces, so the only comma on a line is the separator. See [vetter.sh/setup/graylog](https://vetter.sh/setup/graylog/).
+
+```
+ip,categories
+192.0.2.10,ssh portscan
+2001:db8::1,wordpress
 ```
 
 ## `.v4.txt` and `.v6.txt` (plain, one family)
