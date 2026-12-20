@@ -30,7 +30,7 @@ Bots join the attack lists only on behaviour: following hidden trap links, ignor
 
 ## AI Shield
 
-AI Shield is separate from the attack lists and is about traffic volume and policy, not intent. It holds our bad-bot addresses plus the addresses seen from a reviewed set of hosting networks whose traffic on our sites is almost entirely bots and proxies. The "Block all AI activity" files also add the published ranges of mainstream AI crawlers, for sites and networks that don't allow AI traffic at all.
+AI Shield is separate from the attack lists and is about traffic volume and policy, not intent: it cuts AI traffic whether it is well-behaved or not. It blocks the addresses seen from a reviewed set of hosting networks whose traffic on our sites is almost entirely automated (bots and proxies), and includes our bot addresses so one list covers it. The "Block all AI activity" files also add the published ranges of mainstream AI crawlers, for sites and networks that don't allow AI traffic at all.
 
 ## Never listed
 

@@ -2,7 +2,7 @@
 
 **IP blocklists built from live attacks & AI traffic. Updated every hour. Free up to 10,000 IPs per list.**
 
-Vetter lists addresses caught probing websites for exploits, brute-forcing logins and scanning ports on servers, websites and decoys we operate, plus **AI Shield**, a separate list for restricting AI traffic. Point your firewall, web server or WAF at a list URL and it keeps itself current.
+Vetter lists addresses caught probing websites for exploits, brute-forcing logins and scanning ports on servers, websites and decoys we operate, plus **AI Shield**, a separate list for restricting AI traffic whatever its intent. Point your firewall, web server or WAF at a list URL and it keeps itself current.
 
 Website: **https://vetter.sh** · Check an IP address: https://vetter.sh/#check
 
@@ -56,11 +56,11 @@ Every list comes in three windows. An address stays on a list while it has attac
 
 ### AI Shield (separate list)
 
-For AI traffic volume and policy, not attacks: AI scrapers and the bot and proxy networks behind them. Not part of All attacks. Free AI Shield files refresh once a day.
+For AI traffic volume and policy, not attacks: it cuts AI traffic whatever its intent, by blocking the networks it comes from. Not part of All attacks (bad-intent bots are in `vetter-bot-*`). Free AI Shield files refresh once a day.
 
 | List | Contents |
 |---|---|
-| `vetter-aishield-*` | AI scrapers, bad bots and bot networks. Mainstream AI crawlers stay allowed |
+| `vetter-aishield-*` | AI traffic from bot and proxy networks. Mainstream AI crawlers stay allowed |
 | `vetter-aishield-ai-*` | Block all AI activity: the above plus the published ranges of mainstream AI crawlers (including Anthropic and OpenAI) |
 
 ### Combined files
