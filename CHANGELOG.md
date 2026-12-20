@@ -9,7 +9,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 - New separate list, AI Shield: `vetter-aishield-*` and `vetter-aishield-ai-*` (block all AI activity), refreshed daily on the free plan.
 - New combined files: `vetter-complete[-ai]-*` and `vetter-mix-<types>[-aishield|-aishield-ai]-*` from the list builder on the website.
 - CDN edge servers (Bunny, Fastly, CloudFront) are now never listed, like Cloudflare and Sucuri.
-- Client use (MSPs, agencies, hosting providers) now needs a licence; existing users carry on free until 30 June 2027.
+- Client use (MSPs, agencies, hosting providers) now needs a licence.
 - New guide: OpenWrt 23.05, 24.10 and 25.12 (banIP).
 - New guides: UFW, Postfix and Suricata.
 - New guides: HAProxy, Caddy and Sophos Firewall. New page: Firewalla (target lists). New strongest-entry size: `top200`.

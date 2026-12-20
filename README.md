@@ -126,7 +126,7 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 
 ## Terms
 
-The free lists can be used on systems you or your own organisation own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a licence: the [MSP & hosting plan](https://vetter.sh/#pricing). If you already used Vetter that way before 20 December 2026, you can carry on free until 30 June 2027. Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
+The free lists can be used on systems you or your own organisation own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a licence: the [MSP & hosting plan](https://vetter.sh/#pricing). Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
 
 Full terms: https://vetter.sh/terms.html · Commercial licensing: licensing@vetter.sh
 
