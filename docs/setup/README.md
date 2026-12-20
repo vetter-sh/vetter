@@ -19,6 +19,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Linux servers
 
+- [UFW](https://vetter.sh/setup/ufw/): Drops listed addresses on Ubuntu and Debian servers that use UFW, through two ipset sets and one rule in UFW's own rules files.
 - [nftables](https://vetter.sh/setup/nftables/): Two interval sets on hosts or routers, refreshed hourly in one transaction.
 - [firewalld](https://vetter.sh/setup/firewalld/): Two ipsets bound to the drop zone on Red Hat, Rocky, Alma and Fedora servers, refreshed hourly without a reload.
 - [ipset](https://vetter.sh/setup/ipset/): Loads the list into ipset sets and drops matches on plain iptables hosts and EdgeRouters.
@@ -34,9 +35,14 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
 
+## Mail servers
+
+- [Postfix](https://vetter.sh/setup/postfix/): Rejects mail connections from listed addresses with a cidr table in smtpd_client_restrictions.
+
 ## Security monitoring
 
 - [Wazuh](https://vetter.sh/setup/wazuh/): Loads the list as a CDB list on the Wazuh manager, so a rule flags known attackers and active response can block them.
+- [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
 
 ## Not a fit
 

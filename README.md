@@ -28,10 +28,11 @@ Step-by-step guides live on the website: **https://vetter.sh/setup/**
 
 - **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
 - **Edge and CDN:** [Cloudflare](https://vetter.sh/setup/cloudflare/)
-- **Linux servers:** [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
+- **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
 - **Web servers:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/)
 - **Applications:** [Discourse](https://vetter.sh/setup/discourse/)
-- **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/)
+- **Mail servers:** [Postfix](https://vetter.sh/setup/postfix/)
+- **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/) · [Suricata](https://vetter.sh/setup/suricata/)
 
 ## The lists
 
