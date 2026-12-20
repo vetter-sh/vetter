@@ -24,6 +24,18 @@ Only attacks:
 
 What does **not** count: our own policy blocks. Blocking a country, a network or a user agent never lists an address on its own.
 
+## Bad bots
+
+Bots join the attack lists only on behaviour: following hidden trap links, ignoring blocks, repeatedly failing visitor checks, declared low-quality crawlers, and AI bots that keep coming back after being blocked. Search engines and mainstream AI crawlers are never listed, and addresses on home and mobile networks are never listed for bot behaviour alone.
+
+## AI Shield
+
+AI Shield is separate from the attack lists and is about traffic volume and policy, not intent. It holds our bad-bot addresses plus the addresses seen from a reviewed set of hosting networks whose traffic on our sites is almost entirely bots and proxies. The "Block all AI activity" files also add the published ranges of mainstream AI crawlers, for sites and networks that don't allow AI traffic at all.
+
+## Never listed
+
+Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring and webhook services, large shared networks and private addresses. The published ranges of these services are refreshed nightly.
+
 ## Scoring
 
 Each event type carries points according to how strong the evidence is. A request for a web shell or a SQL injection attempt is strong; a single `GET` of a login page is weak. Repeats add to the score with diminishing returns, and an address seen attacking several of our systems is weighted up. An address is listed when its score in the window passes a fixed threshold, and each list is ordered by score. The exact points and threshold aren't published, so attackers can't learn how to stay just below them.

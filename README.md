@@ -1,8 +1,8 @@
 # Vetter
 
-**Free IP blocklists built from live attacks, updated every hour.**
+**IP blocklists built from live attacks & AI traffic. Updated every hour. Free up to 10,000 IPs per list.**
 
-Vetter lists addresses caught probing websites built on WordPress, Magento, Joomla, Drupal and more, as well as brute-forcing SSH and mail services on the servers behind them. Point your firewall, web server or WAF at a list URL and it keeps itself current.
+Vetter lists addresses caught probing websites for exploits, brute-forcing logins and scanning ports on servers, websites and decoys we operate, plus **AI Shield**, a separate list for restricting AI traffic. Point your firewall, web server or WAF at a list URL and it keeps itself current.
 
 Website: **https://vetter.sh** · Check an IP address: https://vetter.sh/#check
 
@@ -20,7 +20,7 @@ Plain text, one IPv4 or IPv6 address per line, lines starting with `#` are comme
 curl -s https://vetter.sh/lists/vetter-all-7d.txt | head -n 8
 ```
 
-Current list sizes: [stats.json](https://vetter.sh/lists/stats.json)
+Current list sizes: [stats.json](https://vetter.sh/lists/stats.json). Pick, combine and copy lists on the website: https://vetter.sh/#lists
 
 ## Setup guides
 
@@ -44,13 +44,33 @@ Every list comes in three windows. An address stays on a list while it has attac
 | `30d` | Web server deny lists and anywhere a bit more history helps. Hosting networks only. |
 | `90d` | Persistent attackers. Hosting networks only. Largest list. |
 
-**All attacks**
+### Attack lists
 
-| List | Formats |
+| List | Addresses seen |
 |---|---|
-| `vetter-all-{7d,30d,90d}` | `.txt` `.json` `.rsc` `.edl.txt` |
+| `vetter-all-*` | **All attacks**: everything below in one list. Formats: `.txt` `.json` `.csv` `.rsc` `.edl.txt` `.wazuh.txt` `.v4.txt` `.v6.txt` |
+| `vetter-web-*` | Web attacks: exploit attempts, probes and abuse aimed at web apps |
+| `vetter-bruteforce-*` | Brute force: repeated login guessing against SSH, mail and admin pages |
+| `vetter-portscan-*` | Port scans: repeated scanning of ports on our servers and decoys |
+| `vetter-bot-*` | AI scrapers & bad bots: malicious bots caught ignoring blocks, evading checks or following trap links. Search engines and major AI crawlers are never listed |
 
-**By attack type** (`.txt` only)
+### AI Shield (separate list)
+
+For AI traffic volume and policy, not attacks: AI scrapers and the bot and proxy networks behind them. Not part of All attacks. Free AI Shield files refresh once a day.
+
+| List | Contents |
+|---|---|
+| `vetter-aishield-*` | AI scrapers, bad bots and bot networks. Mainstream AI crawlers stay allowed |
+| `vetter-aishield-ai-*` | Block all AI activity: the above plus the published ranges of mainstream AI crawlers (including Anthropic and OpenAI) |
+
+### Combined files
+
+| List | Contents |
+|---|---|
+| `vetter-complete-*` / `vetter-complete-ai-*` | All attacks + AI Shield in one file, duplicates removed |
+| `vetter-mix-<types>[-aishield\|-aishield-ai]-*` | Any combination from the list builder, e.g. `vetter-mix-web-bruteforce-aishield-7d.txt`. Chosen attack types fill first, then AI Shield |
+
+### By attack type (`.txt` only, kept for existing setups)
 
 | List | Addresses seen |
 |---|---|
@@ -64,7 +84,13 @@ Every list comes in three windows. An address stays on a list while it has attac
 
 Example: `https://vetter.sh/lists/vetter-ssh-30d.txt`
 
-The `all` lists are the union of everything, including web application firewall detections that don't fit one category. Full details: [docs/formats.md](docs/formats.md).
+The `all` lists are the union of every attack type, including web application firewall detections that don't fit one category. Full details: [docs/formats.md](docs/formats.md).
+
+## Free limit and Vetter Pro
+
+Free lists hold up to **10,000 IPs each**, strongest first. Every free file draws from the same strongest 10,000, so combining free files never adds up to more. Today the 7-day and 30-day All attacks lists fit within the limit; it applies mostly to AI Shield and combined files.
+
+[Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links, with faster updates (attack lists every 15 minutes, AI Shield every hour) and a licence for systems you manage for clients (MSP & hosting plan).
 
 ## Formats
 
@@ -72,6 +98,8 @@ The `all` lists are the union of everything, including web application firewall 
 |---|---|
 | `.txt` | Almost everything: CSF, pfSense, OPNsense, FortiGate, ipset, nftables, nginx, Apache, Cloudflare |
 | `.json` | Scripts and dashboards. Adds score, categories, hit count, first/last seen, ASN, network name, country |
+| `.csv` | Tools that read a table from a URL (Graylog). Columns `ip,categories` |
+| `.wazuh.txt` | Wazuh CDB lists (`key:value`, value = attack types) |
 | `.rsc` | MikroTik RouterOS `/import` script |
 | `.edl.txt` | Palo Alto Networks external dynamic lists (no comment lines) |
 | `.v4.txt` / `.v6.txt` | UniFi Network Lists, SonicWall dynamic groups and other devices that take one address family per list, bare addresses only |
@@ -80,7 +108,7 @@ The `all` lists are the union of everything, including web application firewall 
 
 ## How addresses get listed
 
-Only attacks count: exploit and file probes, login brute force on SSH, mail and admin panels, port scans, and requests matching web application firewall attack signatures. Blocking a country or network never lists an address on its own. Search engines, CDNs, large shared networks and private addresses are never listed.
+Only attacks count: exploit and file probes, login brute force on SSH, mail and admin panels, port scans, requests matching web application firewall attack signatures, and bots caught misbehaving. Blocking a country or network never lists an address on its own. Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring services, large shared networks and private addresses are never listed.
 
 Details: [docs/methodology.md](docs/methodology.md).
 
@@ -90,13 +118,13 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 
 ## Update schedule and fair use
 
-- Lists are rebuilt every hour, a few minutes past the hour (UTC).
+- Attack lists are rebuilt every hour, a few minutes past the hour (UTC). Free AI Shield files refresh once a day.
 - Download each list **no more than once an hour** per system. Clients that download much more often may be rate limited.
 - Use HTTPS. Plain HTTP works for `/lists/` only, for old devices that can't do TLS, and gives no protection against the list being altered in transit.
 
 ## Terms
 
-The lists are free to use on systems you own or operate, including business use and servers you manage for customers. Selling them, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
+The free lists can be used on systems you or your own organisation own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a licence: the [MSP & hosting plan](https://vetter.sh/#pricing). If you already used Vetter that way before 20 December 2026, you can carry on free until 30 June 2027. Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
 
 Full terms: https://vetter.sh/terms.html · Commercial licensing: licensing@vetter.sh
 

@@ -6,11 +6,13 @@ All lists live under `https://vetter.sh/lists/` and are rebuilt every hour. File
 vetter-<scope>-<window>.<ext>
 ```
 
-- **scope**: `all`, `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`, `portscan`
+- **scope**: `all`; attack types `web`, `bruteforce`, `portscan`, `bot`; AI Shield `aishield`, `aishield-ai`; combined `complete`, `complete-ai` and `mix-<types>[-aishield|-aishield-ai]`; and the older per-platform files `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`
 - **window**: `7d`, `30d`, `90d`
 - **ext**: `txt` for every scope; `json`, `csv`, `rsc`, `edl.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
 
-Entries are single addresses (no ranges). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first. Lists hold every qualifying address in their window; there is no size limit.
+Attack lists hold single addresses; AI Shield's "all AI" files also contain published crawler ranges in CIDR form (a range counts as one entry). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first.
+
+Free files hold up to 10,000 entries, strongest first, and all free files come from the same strongest 10,000 (the `.json` included). When a list is larger, its header says so: `(free list: strongest 10,000; full list with Vetter Pro)`. Vetter Pro serves the full lists from private links: https://vetter.sh/#pricing
 
 ## Strongest-entry files (`.topN.txt`)
 
