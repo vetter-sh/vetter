@@ -92,7 +92,7 @@ The `all` lists are the union of every attack type, including web application fi
 
 Free lists hold up to **10,000 IPs each**, strongest first. Every free file draws from the same strongest 10,000, so combining free files never adds up to more. Today the 7-day and 30-day All attacks lists fit within the limit; it applies mostly to AI Shield and combined files.
 
-[Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links, with faster updates (attack lists every 15 minutes, AI Shield every hour) and a licence for systems you manage for clients (MSP & hosting plan).
+[Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links (Pro: up to 5 networks; MSP & hosting: up to 100), with faster updates (attack lists every 15 minutes, AI Shield every hour) and a licence for systems you manage for clients (MSP & hosting plan).
 
 ## Formats
 
