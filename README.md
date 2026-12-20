@@ -4,6 +4,8 @@
 
 Vetter lists addresses caught probing websites for exploits, brute-forcing logins and scanning ports on servers, websites and decoys we operate, plus **AI Shield**, a separate list for restricting AI traffic whatever its intent. Point your firewall, web server or WAF at a list URL and it keeps itself current.
 
+[![The vetter.sh homepage](docs/images/vetter-homepage.png)](https://vetter.sh)
+
 Website: **https://vetter.sh** · Check an IP address: https://vetter.sh/#check
 
 This repository holds the documentation, setup guides and policies. The lists themselves are served only from `https://vetter.sh/lists/`; there are no copies here. The code that collects and scores attacks stays private, so attackers can't learn how to avoid being listed.
