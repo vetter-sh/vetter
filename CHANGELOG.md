@@ -4,6 +4,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 
 ## 2026-12-20
 
+- New guide: OpenWrt 23.05, 24.10 and 25.12 (banIP).
 - New guides: UFW, Postfix and Suricata.
 - New guides: HAProxy, Caddy and Sophos Firewall. New page: Firewalla (target lists). New strongest-entry size: `top200`.
 - New format: CSV with a header row, `vetter-all-{7d,30d,90d}.csv`. New guides: AWS WAF and Graylog.

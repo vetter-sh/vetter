@@ -12,6 +12,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [UniFi](https://vetter.sh/setup/unifi/): Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
 - [SonicWall](https://vetter.sh/setup/sonicwall/): Loads the plain .v4.txt list as a Dynamic External Address Group on SonicOS 7.
 - [GL.iNet](https://vetter.sh/setup/glinet/): One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
+- [OpenWrt](https://vetter.sh/setup/openwrt/): Adds Vetter to banIP as a custom feed and refreshes it hourly.
 - [MikroTik](https://vetter.sh/setup/mikrotik/): Fetches the list as a RouterOS script and imports it hourly.
 
 ## Edge and CDN
@@ -64,7 +65,6 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - **OpenMage (Magento 1)**: The same protection for stores on the community-maintained Magento 1.
 - **Joomla**: An extension that protects the administrator and user login pages.
 - **Drupal**: A module that protects the login and registration forms.
-- **OpenWrt 23.05 and later**: Vetter as a feed for the current banIP (1.x).
 
 Using something that isn't listed? Email contact@vetter.sh with what you run, and we'll look at adding it.
 

@@ -26,7 +26,7 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json)
 
 Step-by-step guides live on the website: **https://vetter.sh/setup/**
 
-- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Sophos](https://vetter.sh/setup/sophos/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
+- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Sophos](https://vetter.sh/setup/sophos/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [OpenWrt](https://vetter.sh/setup/openwrt/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
 - **Edge and CDN:** [Cloudflare](https://vetter.sh/setup/cloudflare/) · [AWS WAF](https://vetter.sh/setup/aws-waf/)
 - **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
 - **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/)
