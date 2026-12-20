@@ -6,6 +6,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Palo Alto](https://vetter.sh/setup/palo-alto/): Reads the list as an external dynamic list and refreshes it on its own.
 - [FortiGate](https://vetter.sh/setup/fortigate/): Reads the list as an external threat feed (IP address connector).
+- [Sophos](https://vetter.sh/setup/sophos/): Adds the list as a third-party threat feed that Sophos Firewall polls and blocks itself.
 - [pfSense](https://vetter.sh/setup/pfsense/): Loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
 - [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it on a schedule.
 - [UniFi](https://vetter.sh/setup/unifi/): Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
@@ -27,10 +28,12 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [CSF](https://vetter.sh/setup/csf/): Downloads the list itself through csf.blocklists (ConfigServer Security & Firewall).
 - [fail2ban](https://vetter.sh/setup/fail2ban/): Keep it and add Vetter alongside through nftables or ipset. Known attackers are dropped, and new ones still get banned.
 
-## Web servers
+## Web servers and proxies
 
 - [nginx](https://vetter.sh/setup/nginx/): Blocks listed addresses at the web server with deny rules.
 - [Apache](https://vetter.sh/setup/apache/): Blocks listed addresses at the web server with Require not ip.
+- [HAProxy](https://vetter.sh/setup/haproxy/): Loads the list as an ACL file, so listed addresses get a 403 or are refused before they reach your backends.
+- [Caddy](https://vetter.sh/setup/caddy/): Blocks listed addresses with a named matcher that the hourly refresh writes and each site block imports.
 
 ## Applications
 
