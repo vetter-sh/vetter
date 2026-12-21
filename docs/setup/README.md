@@ -10,8 +10,9 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Check Point](https://vetter.sh/setup/check-point/): Uses a Network Feed object, which the gateway downloads itself, as the source of a Drop rule.
 - [Juniper](https://vetter.sh/setup/juniper/): Loads the IPv4 and IPv6 lists as dynamic addresses that the SRX refreshes itself, then denies them in a security policy.
 - [Sophos](https://vetter.sh/setup/sophos/): Adds the list as a third-party threat feed that Sophos Firewall polls and blocks itself.
+- [WatchGuard](https://vetter.sh/setup/watchguard/): Blocks listed addresses on a Firebox with a custom dynamic alias that pulls the list from a URL and sits in Blocked Sites.
 - [pfSense](https://vetter.sh/setup/pfsense/): Loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
-- [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it on a schedule.
+- [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it hourly.
 - [UniFi](https://vetter.sh/setup/unifi/): Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
 - [SonicWall](https://vetter.sh/setup/sonicwall/): Loads the plain .v4.txt list as a Dynamic External Address Group on SonicOS 7.
 - [GL.iNet](https://vetter.sh/setup/glinet/): One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
@@ -26,11 +27,14 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Linux servers
 
 - [UFW](https://vetter.sh/setup/ufw/): Drops listed addresses on Ubuntu and Debian servers that use UFW, through two ipset sets and one rule in UFW's own rules files.
+- [iptables](https://vetter.sh/setup/iptables/): Drops listed addresses with one iptables and one ip6tables rule that match ipset sets, saved so they load again at boot.
 - [nftables](https://vetter.sh/setup/nftables/): Two interval sets on hosts or routers, refreshed hourly in one transaction.
 - [firewalld](https://vetter.sh/setup/firewalld/): Two ipsets bound to the drop zone on Red Hat, Rocky, Alma and Fedora servers, refreshed hourly without a reload.
 - [ipset](https://vetter.sh/setup/ipset/): Loads the list into ipset sets and drops matches on plain iptables hosts and EdgeRouters.
 - [CSF](https://vetter.sh/setup/csf/): Downloads the list itself through csf.blocklists (ConfigServer Security & Firewall).
 - [fail2ban](https://vetter.sh/setup/fail2ban/): Keep it and add Vetter alongside through nftables or ipset. Known attackers are dropped, and new ones still get banned.
+- [Docker](https://vetter.sh/setup/docker/): Drops listed addresses before they reach published container ports, with ipset rules in the DOCKER-USER chain (or an nftables table on Docker 29's nftables backend).
+- [Proxmox](https://vetter.sh/setup/proxmox/): Fills the datacenter blacklist IPSet from the list every hour, so every node, and guests with the firewall on, drop listed addresses.
 
 ## Web servers and proxies
 
@@ -38,15 +42,27 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Apache](https://vetter.sh/setup/apache/): Blocks listed addresses at the web server with Require not ip.
 - [HAProxy](https://vetter.sh/setup/haproxy/): Loads the list as an ACL file, so listed addresses get a 403 or are refused before they reach your backends.
 - [Caddy](https://vetter.sh/setup/caddy/): Blocks listed addresses with a named matcher that the hourly refresh writes and each site block imports.
+- [Traefik](https://vetter.sh/setup/traefik/): Returns 403 to listed addresses through the DenyIP plugin, fed by a generated dynamic config file.
 - [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/): Adds the list as an IP Intelligence feed list on BIG-IP AFM and drops listed addresses with an IP Intelligence policy.
+
+## Windows
+
+- [Windows Firewall](https://vetter.sh/setup/windows-firewall/): Blocks inbound traffic from listed addresses with Windows Firewall rules that a scheduled task refreshes every hour.
 
 ## Applications
 
+- [WordPress](https://vetter.sh/setup/wordpress/): The Vetter plugin blocks listed IPs on the login page, XML-RPC and every form post, or on the whole site.
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
+
+## Hosting control panels
+
+- [Plesk](https://vetter.sh/setup/plesk/): Drops listed addresses on a Plesk for Linux server with an nftables table of its own, next to the Plesk Firewall.
 
 ## Mail servers
 
 - [Postfix](https://vetter.sh/setup/postfix/): Rejects mail connections from listed addresses with a cidr table in smtpd_client_restrictions.
+- [Exim](https://vetter.sh/setup/exim/): Drops SMTP connections from listed addresses with a host list file in the connect ACL.
+- [Dovecot](https://vetter.sh/setup/dovecot/): Fails IMAP and POP3 logins from listed IPv4 addresses with a deny passdb keyed on the client address.
 
 ## Security monitoring
 
@@ -65,7 +81,6 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Coming soon
 
-- **WordPress**: A plugin that protects the login page, XML-RPC and comment forms.
 - **Magento 2 / Adobe Commerce**: An extension that protects the admin and customer login pages.
 - **OpenMage (Magento 1)**: The same protection for stores on the community-maintained Magento 1.
 - **Joomla**: An extension that protects the administrator and user login pages.

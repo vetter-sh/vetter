@@ -28,12 +28,14 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json). Pick, comb
 
 Step-by-step guides live on the website: **https://vetter.sh/setup/**
 
-- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Cisco](https://vetter.sh/setup/cisco/) · [Check Point](https://vetter.sh/setup/check-point/) · [Juniper](https://vetter.sh/setup/juniper/) · [Sophos](https://vetter.sh/setup/sophos/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [OpenWrt](https://vetter.sh/setup/openwrt/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
+- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Cisco](https://vetter.sh/setup/cisco/) · [Check Point](https://vetter.sh/setup/check-point/) · [Juniper](https://vetter.sh/setup/juniper/) · [Sophos](https://vetter.sh/setup/sophos/) · [WatchGuard](https://vetter.sh/setup/watchguard/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [OpenWrt](https://vetter.sh/setup/openwrt/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
 - **Edge and CDN:** [Cloudflare](https://vetter.sh/setup/cloudflare/) · [AWS WAF](https://vetter.sh/setup/aws-waf/)
-- **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
-- **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/) · [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/)
-- **Applications:** [Discourse](https://vetter.sh/setup/discourse/)
-- **Mail servers:** [Postfix](https://vetter.sh/setup/postfix/)
+- **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [iptables](https://vetter.sh/setup/iptables/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/) · [Docker](https://vetter.sh/setup/docker/) · [Proxmox](https://vetter.sh/setup/proxmox/)
+- **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/) · [Traefik](https://vetter.sh/setup/traefik/) · [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/)
+- **Windows:** [Windows Firewall](https://vetter.sh/setup/windows-firewall/)
+- **Applications:** [WordPress](https://vetter.sh/setup/wordpress/) · [Discourse](https://vetter.sh/setup/discourse/)
+- **Hosting control panels:** [Plesk](https://vetter.sh/setup/plesk/)
+- **Mail servers:** [Postfix](https://vetter.sh/setup/postfix/) · [Exim](https://vetter.sh/setup/exim/) · [Dovecot](https://vetter.sh/setup/dovecot/)
 - **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/) · [Suricata](https://vetter.sh/setup/suricata/) · [Graylog](https://vetter.sh/setup/graylog/) · [Splunk](https://vetter.sh/setup/splunk/)
 
 ## The lists
