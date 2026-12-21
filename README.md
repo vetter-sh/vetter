@@ -56,13 +56,13 @@ Every list comes in three windows. An address stays on a list while it has attac
 | `vetter-web-*` | Web attacks: exploit attempts, probes and abuse aimed at web apps |
 | `vetter-bruteforce-*` | Brute force: repeated login guessing against SSH, mail and admin pages |
 | `vetter-portscan-*` | Port scans: repeated scanning of ports on our servers and decoys |
-| `vetter-bot-*` | Bad bots: caught on our own servers following hidden trap links, or failing our visitor checks again and again. Search engines and major AI crawlers are never listed |
+| `vetter-bot-*` | Bad bots: caught following hidden trap links, or failing visitor checks again and again. Search engines and major AI crawlers are never listed |
 
 ### AI Shield (separate list)
 
 For AI traffic volume and policy, not attacks: it cuts AI traffic volume, bandwidth and server load, whatever its intent. Not part of All attacks (bad bots, for security, are in `vetter-bot-*`).
 
-- **Order:** first, addresses caught as bad bots on our own servers; then AI and bot networks, ranked by how many requests they sent our servers in the last 7 days, most first.
+- **Order:** bad bots first, then AI and bot networks ranked by how many requests were detected from each in the last 7 days, most first.
 - **Free:** the first 5,000 of that order, re-ranked once a day. Try it first: these are the heaviest AI traffic sources we see.
 - **Vetter Pro:** the complete list, updated every hour. AI traffic changes fast and the busiest addresses shift, so 5,000 may stop being enough; with the full list you are covered whatever the order.
 
