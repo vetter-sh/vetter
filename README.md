@@ -63,7 +63,7 @@ Every list comes in three windows. An address stays on a list while it has attac
 For AI traffic volume and policy, not attacks: it cuts AI traffic volume, bandwidth and server load, whatever its intent. Not part of All attacks (bad bots, for security, are in `vetter-bot-*`).
 
 - **Order:** bad bots first, then AI and bot networks ranked by how many requests were detected from each in the last 7 days, most first.
-- **Free:** the first 5,000 of that order, re-ranked once a day. Try it first: these are the heaviest AI traffic sources we see.
+- **Free:** the first 5,000 of that order, re-ranked once a day. Try it first: bad bots, then the busiest AI traffic sources we see. "Block all AI activity" adds the published AI crawler ranges after these, so it only makes a difference with Vetter Pro.
 - **Vetter Pro:** the complete list, updated every hour. AI traffic changes fast and the busiest addresses shift, so 5,000 may stop being enough; with the full list you are covered whatever the order.
 
 | List | Contents |
