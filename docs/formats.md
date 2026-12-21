@@ -28,8 +28,8 @@ Each file is exactly the first N lines of the full `.txt` list from the same bui
 
 ```
 # Vetter IP blocklist - vetter-all-7d
-# Generated 2026-12-19T14:06:24Z UTC - 2057 entries
-# Addresses caught attacking. How they are listed: https://vetter.sh/#method
+# Generated 2026-12-19T14:06:24Z UTC - 2057 entries, strongest first
+# Addresses caught attacking: web attacks, brute force, port scans and bad bots. How they are listed: https://vetter.sh/#method
 # Also as IPv4 only (vetter-all-7d.v4.txt) and IPv6 only (vetter-all-7d.v6.txt).
 # Free for use on your own systems. No resale or republishing. No warranty. Terms: https://vetter.sh/terms.html
 192.0.2.10
@@ -38,6 +38,7 @@ Each file is exactly the first N lines of the full `.txt` list from the same bui
 ```
 
 - UTF-8, LF line endings, one address per line.
+- Line 2 gives the entry count and the order: attack lists are strongest first; AI Shield is most active first (with "Block all AI activity", the published AI crawler ranges come first); combined files put attacks first, then AI Shield. Line 3 says what kind of list it is.
 - Lines starting with `#` are comments. The header lines are always present (All attacks lists add one pointing to the IPv4 and IPv6 files); keep them if you store the file.
 - To get bare addresses: `grep -v '^#' vetter-all-7d.txt`
 - IPv4 only or IPv6 only: All attacks lists also come as `.v4.txt` and `.v6.txt`, with no comment lines. For other lists: `grep -v -e '^#' -e ':'` (IPv4) or `grep -v '^#' | grep ':'` (IPv6).
