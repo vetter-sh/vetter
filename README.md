@@ -56,7 +56,7 @@ Every list comes in three windows. An address stays on a list while it has attac
 | `vetter-web-*` | Web attacks: exploit attempts, probes and abuse aimed at web apps |
 | `vetter-bruteforce-*` | Brute force: repeated login guessing against SSH, mail and admin pages |
 | `vetter-portscan-*` | Port scans: repeated scanning of ports on our servers and decoys |
-| `vetter-bot-*` | Bad bots: caught following hidden trap links, or failing visitor checks again and again. Search engines and major AI crawlers are never listed |
+| `vetter-bot-*` | Bad bots: caught following hidden trap links, or failing human checks again and again. Search engines and major AI crawlers are never listed |
 
 ### AI Shield (separate list)
 
