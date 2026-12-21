@@ -18,6 +18,9 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [GL.iNet](https://vetter.sh/setup/glinet/): One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
 - [OpenWrt](https://vetter.sh/setup/openwrt/): Adds Vetter to banIP as a custom feed and refreshes it hourly.
 - [MikroTik](https://vetter.sh/setup/mikrotik/): Fetches the list as a RouterOS script and imports it hourly.
+- [Ubiquiti EdgeRouter](https://vetter.sh/setup/ubiquiti-edgerouter/): Drops listed addresses on an EdgeRouter (EdgeOS) with two firewall network groups, filled hourly by a script that swaps in a new ipset without touching the saved config.
+- [IPFire](https://vetter.sh/setup/ipfire/): Drops listed addresses on IPFire 2.x with an ipset set and two rules in firewall.local, IPFire's documented place for custom firewall rules.
+- [BSD pf](https://vetter.sh/setup/bsd-pf/): Drops listed addresses on FreeBSD and OpenBSD with a persistent pf table, loaded from a file and replaced every hour.
 
 ## Edge and CDN
 
@@ -43,6 +46,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [HAProxy](https://vetter.sh/setup/haproxy/): Loads the list as an ACL file, so listed addresses get a 403 or are refused before they reach your backends.
 - [Caddy](https://vetter.sh/setup/caddy/): Blocks listed addresses with a named matcher that the hourly refresh writes and each site block imports.
 - [Traefik](https://vetter.sh/setup/traefik/): Returns 403 to listed addresses through the DenyIP plugin, fed by a generated dynamic config file.
+- [LiteSpeed](https://vetter.sh/setup/litespeed/): Blocks listed addresses in OpenLiteSpeed with a rewrite map refreshed hourly. LiteSpeed Enterprise servers block them at the firewall.
 - [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/): Adds the list as an IP Intelligence feed list on BIG-IP AFM and drops listed addresses with an IP Intelligence policy.
 
 ## Windows
@@ -56,7 +60,12 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Hosting control panels
 
+- [cPanel](https://vetter.sh/setup/cpanel/): Drops listed addresses on cPanel & WHM servers without CSF, with an nftables table of its own next to cPanel's firewall rules, or through Imunify360's external blacklist.
+- [DirectAdmin](https://vetter.sh/setup/directadmin/): Loads the list into CSF, the firewall DirectAdmin installs and works with, through one line in csf.blocklists.
 - [Plesk](https://vetter.sh/setup/plesk/): Drops listed addresses on a Plesk for Linux server with an nftables table of its own, next to the Plesk Firewall.
+- [HestiaCP](https://vetter.sh/setup/hestiacp/): Loads the list into HestiaCP's own IPset IP lists and drops it with two firewall rules, refreshed hourly by Hestia's own command.
+- [CyberPanel](https://vetter.sh/setup/cyberpanel/): Drops listed addresses on a CyberPanel server with two firewalld ipsets bound to the drop zone, next to CyberPanel's own firewall rules.
+- [CloudPanel](https://vetter.sh/setup/cloudpanel/): Drops listed addresses on a CloudPanel server with an nftables table of its own, next to CloudPanel's UFW-based firewall.
 
 ## Mail servers
 
@@ -70,6 +79,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
 - [Graylog](https://vetter.sh/setup/graylog/): Loads the list as a lookup table that Graylog refreshes itself, so a pipeline rule marks messages from listed addresses.
 - [Splunk](https://vetter.sh/setup/splunk/): Keeps a CSV lookup up to date on the search head, so searches and automatic lookups mark events from listed addresses.
+- [Elastic](https://vetter.sh/setup/elastic/): Raises Elastic Security alerts for events from listed addresses, using a value list refreshed hourly through the Kibana API and an indicator match rule.
 
 ## Limited support
 
