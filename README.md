@@ -28,13 +28,13 @@ Current list sizes: [stats.json](https://vetter.sh/lists/stats.json). Pick, comb
 
 Step-by-step guides live on the website: **https://vetter.sh/setup/**
 
-- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Sophos](https://vetter.sh/setup/sophos/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [OpenWrt](https://vetter.sh/setup/openwrt/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
+- **Firewalls and routers:** [Palo Alto](https://vetter.sh/setup/palo-alto/) · [FortiGate](https://vetter.sh/setup/fortigate/) · [Cisco](https://vetter.sh/setup/cisco/) · [Check Point](https://vetter.sh/setup/check-point/) · [Juniper](https://vetter.sh/setup/juniper/) · [Sophos](https://vetter.sh/setup/sophos/) · [pfSense](https://vetter.sh/setup/pfsense/) · [OPNsense](https://vetter.sh/setup/opnsense/) · [UniFi](https://vetter.sh/setup/unifi/) · [SonicWall](https://vetter.sh/setup/sonicwall/) · [GL.iNet](https://vetter.sh/setup/glinet/) · [OpenWrt](https://vetter.sh/setup/openwrt/) · [MikroTik](https://vetter.sh/setup/mikrotik/)
 - **Edge and CDN:** [Cloudflare](https://vetter.sh/setup/cloudflare/) · [AWS WAF](https://vetter.sh/setup/aws-waf/)
 - **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/)
-- **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/)
+- **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/) · [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/)
 - **Applications:** [Discourse](https://vetter.sh/setup/discourse/)
 - **Mail servers:** [Postfix](https://vetter.sh/setup/postfix/)
-- **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/) · [Suricata](https://vetter.sh/setup/suricata/) · [Graylog](https://vetter.sh/setup/graylog/)
+- **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/) · [Suricata](https://vetter.sh/setup/suricata/) · [Graylog](https://vetter.sh/setup/graylog/) · [Splunk](https://vetter.sh/setup/splunk/)
 
 ## The lists
 
@@ -50,7 +50,7 @@ Every list comes in three windows. An address stays on a list while it has attac
 
 | List | Addresses seen |
 |---|---|
-| `vetter-all-*` | **All attacks**: everything below in one list. Formats: `.txt` `.json` `.csv` `.rsc` `.edl.txt` `.wazuh.txt` `.v4.txt` `.v6.txt` |
+| `vetter-all-*` | **All attacks**: everything below in one list. Formats: `.txt` `.json` `.csv` `.rsc` `.edl.txt` `.f5.txt` `.wazuh.txt` `.v4.txt` `.v6.txt` |
 | `vetter-web-*` | Web attacks: exploit attempts, probes and abuse aimed at web apps |
 | `vetter-bruteforce-*` | Brute force: repeated login guessing against SSH, mail and admin pages |
 | `vetter-portscan-*` | Port scans: repeated scanning of ports on our servers and decoys |
@@ -90,7 +90,7 @@ The `all` lists are the union of every attack type, including web application fi
 
 ## Free limit and Vetter Pro
 
-Free lists hold up to **10,000 IPs each**, strongest first. Every free file draws from the same strongest 10,000, so combining free files never adds up to more. Today the 7-day and 30-day All attacks lists fit within the limit; it applies mostly to AI Shield and combined files.
+Free lists hold up to **10,000 IPs each**. When a list is larger, you get the 10,000 strongest; the weakest are left out. Every free file draws from the same strongest 10,000, so combining free files never adds up to more. Vetter Pro lists are complete.
 
 [Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links (Pro: up to 5 networks; MSP & hosting: up to 100), with faster updates (attack lists and AI Shield every 15 minutes) and a licence for systems you manage for clients (MSP & hosting plan).
 
@@ -101,6 +101,7 @@ Free lists hold up to **10,000 IPs each**, strongest first. Every free file draw
 | `.txt` | Almost everything: CSF, pfSense, OPNsense, FortiGate, ipset, nftables, nginx, Apache, Cloudflare |
 | `.json` | Scripts and dashboards. Adds score, categories, hit count, first/last seen, ASN, network name, country |
 | `.csv` | Tools that read a table from a URL (Graylog). Columns `ip,categories` |
+| `.f5.txt` | F5 BIG-IP AFM IP Intelligence feed lists (`address,mask,bl,`) |
 | `.wazuh.txt` | Wazuh CDB lists (`key:value`, value = attack types) |
 | `.rsc` | MikroTik RouterOS `/import` script |
 | `.edl.txt` | Palo Alto Networks external dynamic lists (no comment lines) |

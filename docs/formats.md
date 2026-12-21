@@ -8,7 +8,7 @@ vetter-<scope>-<window>.<ext>
 
 - **scope**: `all`; attack types `web`, `bruteforce`, `portscan`, `bot`; AI Shield `aishield`, `aishield-ai`; combined `complete`, `complete-ai` and `mix-<types>[-aishield|-aishield-ai]`; and the older per-platform files `wordpress`, `magento`, `joomla`, `drupal`, `ssh`, `mail`
 - **window**: `7d`, `30d`, `90d`
-- **ext**: `txt` for every scope; `json`, `csv`, `rsc`, `edl.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
+- **ext**: `txt` for every scope; `json`, `csv`, `rsc`, `edl.txt`, `f5.txt`, `wazuh.txt`, `v4.txt` and `v6.txt` for `all` only
 
 Attack lists hold single addresses; AI Shield's "all AI" files also contain published crawler ranges in CIDR form (a range counts as one entry). IPv4 and IPv6 are mixed in the same file, except in `.v4.txt` and `.v6.txt`. Within a list, entries are ordered by score, highest first.
 
@@ -106,6 +106,10 @@ The same addresses in the external dynamic list format PAN-OS documents: one ent
 192.0.2.10 # Vetter (vetter.sh) 7d list, 2026-12-19T14:06:24Z UTC. Free for use on your own systems, no resale. Terms: https://vetter.sh/terms.html
 198.51.100.7
 ```
+
+## `.f5.txt` (F5 BIG-IP IP Intelligence feed)
+
+The same addresses in the CSV layout F5 documents for AFM IP Intelligence feed lists: `address,mask,list type,category` on each line, with no header or comments. Single addresses carry mask 32 (IPv4) or 128 (IPv6), list type is `bl` (blacklist), and the category is left empty so each entry takes the feed list's default category. See [vetter.sh/setup/f5-big-ip](https://vetter.sh/setup/f5-big-ip/).
 
 ## `.wazuh.txt` (Wazuh CDB list)
 

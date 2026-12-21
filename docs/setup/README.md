@@ -6,6 +6,9 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Palo Alto](https://vetter.sh/setup/palo-alto/): Reads the list as an external dynamic list and refreshes it on its own.
 - [FortiGate](https://vetter.sh/setup/fortigate/): Reads the list as an external threat feed (IP address connector).
+- [Cisco](https://vetter.sh/setup/cisco/): Adds the list as a custom Security Intelligence feed that the management center refreshes and pushes to your firewalls.
+- [Check Point](https://vetter.sh/setup/check-point/): Uses a Network Feed object, which the gateway downloads itself, as the source of a Drop rule.
+- [Juniper](https://vetter.sh/setup/juniper/): Loads the IPv4 and IPv6 lists as dynamic addresses that the SRX refreshes itself, then denies them in a security policy.
 - [Sophos](https://vetter.sh/setup/sophos/): Adds the list as a third-party threat feed that Sophos Firewall polls and blocks itself.
 - [pfSense](https://vetter.sh/setup/pfsense/): Loads the list hourly with pfBlockerNG, or daily as a URL Table alias without any package.
 - [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it on a schedule.
@@ -35,6 +38,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Apache](https://vetter.sh/setup/apache/): Blocks listed addresses at the web server with Require not ip.
 - [HAProxy](https://vetter.sh/setup/haproxy/): Loads the list as an ACL file, so listed addresses get a 403 or are refused before they reach your backends.
 - [Caddy](https://vetter.sh/setup/caddy/): Blocks listed addresses with a named matcher that the hourly refresh writes and each site block imports.
+- [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/): Adds the list as an IP Intelligence feed list on BIG-IP AFM and drops listed addresses with an IP Intelligence policy.
 
 ## Applications
 
@@ -49,6 +53,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Wazuh](https://vetter.sh/setup/wazuh/): Loads the list as a CDB list on the Wazuh manager, so a rule flags known attackers and active response can block them.
 - [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
 - [Graylog](https://vetter.sh/setup/graylog/): Loads the list as a lookup table that Graylog refreshes itself, so a pipeline rule marks messages from listed addresses.
+- [Splunk](https://vetter.sh/setup/splunk/): Keeps a CSV lookup up to date on the search head, so searches and automatic lookups mark events from listed addresses.
 
 ## Limited support
 
