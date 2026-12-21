@@ -12,6 +12,8 @@ Vetter is built from attacks on infrastructure operated by [StackLinux](https://
 
 No third-party lists or user reports are imported. Every listed address was seen attacking directly.
 
+Independent public lists are used only as a second opinion. An address our own servers caught, on a hosting or unknown network, that falls just short of the listing bar can be listed when IPsum (3+ sources) or CINS Army also reports it. That applies to port scans seen on two or more of our servers and to SSH, FTP and login blocks. Their addresses are never added on their own, and home networks are never listed this way.
+
 ## What counts as evidence
 
 Only attacks:
