@@ -65,7 +65,7 @@ Nothing is permanent. Each list covers a rolling window; once an address has not
 
 ## Reports to AbuseIPDB
 
-Some listed addresses are also reported to [AbuseIPDB](https://www.abuseipdb.com/), so the networks they come from hear about them. A report names the attack type only, never which of our systems was attacked. Home and mobile addresses, and addresses seen only port scanning, are not reported.
+Until December 2026, some listed addresses were also reported to [AbuseIPDB](https://www.abuseipdb.com/). New reports are no longer sent. If an address turns out to be listed in error, we ask AbuseIPDB to remove any report we sent about it.
 
 ## Limits
 
