@@ -33,7 +33,7 @@ Step-by-step guides live on the website: **https://vetter.sh/setup/**
 - **Linux servers:** [UFW](https://vetter.sh/setup/ufw/) · [iptables](https://vetter.sh/setup/iptables/) · [nftables](https://vetter.sh/setup/nftables/) · [firewalld](https://vetter.sh/setup/firewalld/) · [ipset](https://vetter.sh/setup/ipset/) · [CSF](https://vetter.sh/setup/csf/) · [fail2ban](https://vetter.sh/setup/fail2ban/) · [Docker](https://vetter.sh/setup/docker/) · [Proxmox](https://vetter.sh/setup/proxmox/)
 - **Web servers and proxies:** [nginx](https://vetter.sh/setup/nginx/) · [Apache](https://vetter.sh/setup/apache/) · [HAProxy](https://vetter.sh/setup/haproxy/) · [Caddy](https://vetter.sh/setup/caddy/) · [Traefik](https://vetter.sh/setup/traefik/) · [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/)
 - **Windows:** [Windows Firewall](https://vetter.sh/setup/windows-firewall/)
-- **Applications:** [WordPress](https://vetter.sh/setup/wordpress/) · [Discourse](https://vetter.sh/setup/discourse/)
+- **Applications:** [WordPress](https://vetter.sh/setup/wordpress/) · [Magento 2](https://vetter.sh/setup/magento-2/) · [OpenMage](https://vetter.sh/setup/openmage/) · [Joomla](https://vetter.sh/setup/joomla/) · [Drupal](https://vetter.sh/setup/drupal/) · [Discourse](https://vetter.sh/setup/discourse/)
 - **Hosting control panels:** [Plesk](https://vetter.sh/setup/plesk/)
 - **Mail servers:** [Postfix](https://vetter.sh/setup/postfix/) · [Exim](https://vetter.sh/setup/exim/) · [Dovecot](https://vetter.sh/setup/dovecot/)
 - **Security monitoring:** [Wazuh](https://vetter.sh/setup/wazuh/) · [Suricata](https://vetter.sh/setup/suricata/) · [Graylog](https://vetter.sh/setup/graylog/) · [Splunk](https://vetter.sh/setup/splunk/)

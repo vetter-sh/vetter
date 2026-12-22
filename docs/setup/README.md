@@ -56,6 +56,10 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Applications
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
+- [Drupal](https://vetter.sh/setup/drupal/): The Vetter module for Drupal blocks listed IPs on the login, registration and password pages and every form post or API write, or on the whole site.
+- [Joomla](https://vetter.sh/setup/joomla/): The Vetter package for Joomla blocks listed IPs on login pages and every form post or API write, or on the whole site.
+- [Magento 2](https://vetter.sh/setup/magento-2/): The Vetter module for Magento 2 and Adobe Commerce blocks listed IPs on login pages and every form post or API write, card testing included, or on the whole store.
+- [OpenMage](https://vetter.sh/setup/openmage/): The Vetter module for OpenMage (Magento 1) blocks listed IPs on login pages and every form post, checkout included, or on the whole store.
 - [WordPress](https://vetter.sh/setup/wordpress/): The Vetter plugin blocks listed IPs on the login page, XML-RPC and every form post, or on the whole site.
 
 ## Hosting control panels
@@ -88,13 +92,6 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 ## Not a fit
 
 - [Pi-hole, AdGuard Home and NextDNS](https://vetter.sh/setup/dns-filters/): Why DNS filters can't use an IP blocklist, and what to use alongside them.
-
-## Coming soon
-
-- **Drupal**: A module that protects the login and registration forms.
-- **Joomla**: An extension that protects the administrator and user login pages.
-- **Magento 2 / Adobe Commerce**: An extension that protects the admin and customer login pages.
-- **OpenMage (Magento 1)**: The same protection for stores on the community-maintained Magento 1.
 
 Using something that isn't listed? Email contact@vetter.sh with what you run, and we'll look at adding it.
 
