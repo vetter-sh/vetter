@@ -69,6 +69,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
 - [Drupal](https://vetter.sh/setup/drupal/): The Vetter module for Drupal blocks listed IPs on the login, registration and password pages and every form post or API write, or on the whole site.
+- [FreePBX and Asterisk](https://vetter.sh/setup/freepbx-and-asterisk/): Drops listed addresses on a FreePBX or Asterisk server using two ipsets (IPv4 and IPv6) refreshed hourly, with the drop rules kept in place across FreePBX Firewall restarts via FreePBX's custom rules files.
 - [Gitea and Forgejo](https://vetter.sh/setup/gitea-and-forgejo/): Gitea and Forgejo can't block client IPs themselves, so this blocks the list at the firewall (covering both the web UI and Git over SSH) or at nginx (web only).
 - [Joomla](https://vetter.sh/setup/joomla/): The Vetter package for Joomla blocks listed IPs on login pages and every form post or API write, or on the whole site.
 - [Magento 2](https://vetter.sh/setup/magento-2/): The Vetter module for Magento 2 and Adobe Commerce blocks listed IPs on login pages and every form post or API write, card testing included, or on the whole store.
@@ -101,9 +102,16 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Elastic](https://vetter.sh/setup/elastic/): Raises Elastic Security alerts for events from listed addresses, using a value list refreshed hourly through the Kibana API and an indicator match rule.
 - [Graylog](https://vetter.sh/setup/graylog/): Loads the list as a lookup table that Graylog refreshes itself, so a pipeline rule marks messages from listed addresses.
+- [IBM QRadar](https://vetter.sh/setup/ibm-qradar/): Loads the list into a QRadar reference set through the REST API every hour, so a rule raises offenses (alerts) for events from listed addresses (QRadar detects and alerts; it does not block traffic).
+- [Microsoft Sentinel](https://vetter.sh/setup/microsoft-sentinel/): Keeps the list as a Sentinel watchlist, replaced daily through the Azure API, so an analytics rule raises alerts for events from listed addresses (Sentinel detects and alerts; it does not block traffic).
+- [MISP](https://vetter.sh/setup/misp/): Adds the list as a MISP feed that MISP downloads itself, stored in one fixed event so addresses that leave the list are removed automatically (MISP stores and shares indicators; it does not block traffic).
+- [OpenCTI](https://vetter.sh/setup/opencti/): Imports the list as IPv4 and IPv6 address observables using two built-in CSV feeds that OpenCTI downloads every hour (OpenCTI stores and correlates indicators; it does not block traffic).
+- [Security Onion](https://vetter.sh/setup/security-onion/): Adds the list to Security Onion's Zeek intel file on the manager, so matching connections are logged in Zeek's intel.log on every sensor (Security Onion monitors and alerts; it does not block traffic).
+- [Snort](https://vetter.sh/setup/snort/): Loads the list into Snort 3's reputation inspector as a blocklist, so listed addresses are dropped in inline (IPS) mode or raise alerts in passive (IDS) mode.
 - [Splunk](https://vetter.sh/setup/splunk/): Keeps a CSV lookup up to date on the search head, so searches and automatic lookups mark events from listed addresses.
 - [Suricata](https://vetter.sh/setup/suricata/): Loads the list as an IP reputation file, so a rule flags or drops traffic from listed addresses.
 - [Wazuh](https://vetter.sh/setup/wazuh/): Loads the list as a CDB list on the Wazuh manager, so a rule flags known attackers and active response can block them.
+- [Zeek](https://vetter.sh/setup/zeek/): Loads the list into Zeek's Intelligence Framework as an intel file, so matching connections are logged in intel.log (Zeek only logs and does not block traffic).
 
 ## Limited support
 
