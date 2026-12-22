@@ -4,6 +4,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Firewalls and routers
 
+- [Arista NG Firewall](https://vetter.sh/setup/arista-ng-firewall/): Adds Vetter as a source in the Dynamic Blocklist app of Arista Edge Threat Management NG Firewall (formerly Untangle).
 - [BSD pf](https://vetter.sh/setup/bsd-pf/): Drops listed addresses on FreeBSD and OpenBSD with a persistent pf table, loaded from a file and replaced every hour.
 - [Check Point](https://vetter.sh/setup/check-point/): Uses a Network Feed object, which the gateway downloads itself, as the source of a Drop rule.
 - [Cisco](https://vetter.sh/setup/cisco/): Adds the list as a custom Security Intelligence feed that the management center refreshes and pushes to your firewalls.
@@ -20,7 +21,9 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [Sophos](https://vetter.sh/setup/sophos/): Adds the list as a third-party threat feed that Sophos Firewall polls and blocks itself.
 - [Ubiquiti EdgeRouter](https://vetter.sh/setup/ubiquiti-edgerouter/): Drops listed addresses on an EdgeRouter (EdgeOS) with two firewall network groups, filled hourly by a script that swaps in a new ipset without touching the saved config.
 - [UniFi](https://vetter.sh/setup/unifi/): Loads the plain .v4.txt and .v6.txt lists as Network Lists on UniFi gateways, refreshed daily.
+- [VyOS](https://vetter.sh/setup/vyos/): Two remote groups download the list over HTTPS and two drop rules use them, refreshed hourly by VyOS itself.
 - [WatchGuard](https://vetter.sh/setup/watchguard/): Blocks listed addresses on a Firebox with a custom dynamic alias that pulls the list from a URL and sits in Blocked Sites.
+- [Zyxel](https://vetter.sh/setup/zyxel/): Loads the list into IP Reputation's External Block List on Zyxel USG FLEX, ATP and USG FLEX H firewalls.
 
 ## Edge and CDN
 
@@ -35,8 +38,10 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [firewalld](https://vetter.sh/setup/firewalld/): Two ipsets bound to the drop zone on Red Hat, Rocky, Alma and Fedora servers, refreshed hourly without a reload.
 - [ipset](https://vetter.sh/setup/ipset/): Loads the list into ipset sets and drops matches on plain iptables hosts and EdgeRouters.
 - [iptables](https://vetter.sh/setup/iptables/): Drops listed addresses with one iptables and one ip6tables rule that match ipset sets, saved so they load again at boot.
+- [Kubernetes](https://vetter.sh/setup/kubernetes/): Denies listed addresses at every node of a Calico cluster with a GlobalNetworkSet and a pre-DNAT GlobalNetworkPolicy, refreshed hourly by a small script.
 - [nftables](https://vetter.sh/setup/nftables/): Two interval sets on hosts or routers, refreshed hourly in one transaction.
 - [Proxmox](https://vetter.sh/setup/proxmox/): Fills the datacenter blacklist IPSet from the list every hour, so every node, and guests with the firewall on, drop listed addresses.
+- [Shorewall](https://vetter.sh/setup/shorewall/): Two ipsets refreshed hourly and swapped in one step (no gap in protection), dropped by Shorewall's blrules for IPv4 and IPv6.
 - [UFW](https://vetter.sh/setup/ufw/): Drops listed addresses on Ubuntu and Debian servers that use UFW, through two ipset sets and one rule in UFW's own rules files.
 
 ## Web servers and proxies
@@ -57,25 +62,33 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Discourse](https://vetter.sh/setup/discourse/): The discourse-vetter plugin checks new sign-ups against the list.
 - [Drupal](https://vetter.sh/setup/drupal/): The Vetter module for Drupal blocks listed IPs on the login, registration and password pages and every form post or API write, or on the whole site.
+- [Gitea and Forgejo](https://vetter.sh/setup/gitea-and-forgejo/): Gitea and Forgejo can't block client IPs themselves, so this blocks the list at the firewall (covering both the web UI and Git over SSH) or at nginx (web only).
 - [Joomla](https://vetter.sh/setup/joomla/): The Vetter package for Joomla blocks listed IPs on login pages and every form post or API write, or on the whole site.
 - [Magento 2](https://vetter.sh/setup/magento-2/): The Vetter module for Magento 2 and Adobe Commerce blocks listed IPs on login pages and every form post or API write, card testing included, or on the whole store.
+- [Mastodon](https://vetter.sh/setup/mastodon/): Adds listed IPs as Mastodon IP rules using Mastodon's tootctl command, renewed hourly, so they get an HTTP 403 on every page and API call.
+- [MediaWiki](https://vetter.sh/setup/mediawiki/): Loads the list from a local file through $wgProxyList, so listed IPs can read the wiki but can't edit it. The file is refreshed hourly.
 - [OpenMage](https://vetter.sh/setup/openmage/): The Vetter module for OpenMage (Magento 1) blocks listed IPs on login pages and every form post, checkout included, or on the whole store.
+- [phpBB](https://vetter.sh/setup/phpbb/): phpBB can't load an IP list, so this blocks the list at the firewall or at nginx in front of the board, refreshed hourly.
 - [WordPress](https://vetter.sh/setup/wordpress/): The Vetter plugin blocks listed IPs on the login page, XML-RPC and every form post, or on the whole site.
+- [XenForo](https://vetter.sh/setup/xenforo/): XenForo has no documented way to load an IP list, so this blocks the list at the firewall or at nginx in front of the forum, refreshed hourly.
 
 ## Hosting control panels
 
+- [aaPanel](https://vetter.sh/setup/aapanel/): Drops listed addresses on an aaPanel server using its own nftables table, alongside the ufw or firewalld rules aaPanel manages.
 - [CloudPanel](https://vetter.sh/setup/cloudpanel/): Drops listed addresses on a CloudPanel server with an nftables table of its own, next to CloudPanel's UFW-based firewall.
 - [cPanel](https://vetter.sh/setup/cpanel/): Drops listed addresses on cPanel & WHM servers without CSF, with an nftables table of its own next to cPanel's firewall rules, or through Imunify360's external blacklist.
 - [CyberPanel](https://vetter.sh/setup/cyberpanel/): Drops listed addresses on a CyberPanel server with two firewalld ipsets bound to the drop zone, next to CyberPanel's own firewall rules.
 - [DirectAdmin](https://vetter.sh/setup/directadmin/): Loads the list into CSF, the firewall DirectAdmin installs and works with, through one line in csf.blocklists.
 - [HestiaCP](https://vetter.sh/setup/hestiacp/): Loads the list into HestiaCP's own IPset IP lists and drops it with two firewall rules, refreshed hourly by Hestia's own command.
 - [Plesk](https://vetter.sh/setup/plesk/): Drops listed addresses on a Plesk for Linux server with an nftables table of its own, next to the Plesk Firewall.
+- [Webmin and Virtualmin](https://vetter.sh/setup/webmin-and-virtualmin/): Drops listed addresses on Webmin and Virtualmin servers using its own nftables table, alongside the firewall rules Webmin manages.
 
 ## Mail servers
 
 - [Dovecot](https://vetter.sh/setup/dovecot/): Fails IMAP and POP3 logins from listed IPv4 addresses with a deny passdb keyed on the client address.
 - [Exim](https://vetter.sh/setup/exim/): Drops SMTP connections from listed addresses with a host list file in the connect ACL.
 - [Postfix](https://vetter.sh/setup/postfix/): Rejects mail connections from listed addresses with a cidr table in smtpd_client_restrictions.
+- [Rspamd](https://vetter.sh/setup/rspamd/): Rejects mail from listed addresses with one Rspamd multimap rule that downloads the list from its URL and keeps it up to date by itself.
 
 ## Security monitoring
 
@@ -96,3 +109,10 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 Using something that isn't listed? Email contact@vetter.sh with what you run, and we'll look at adding it.
 
 If a guide doesn't work on your version, please [open an issue](https://github.com/vetter-sh/vetter/issues/new?template=docs-problem.yml).
+
+## Cloud firewalls
+
+- [Akamai Cloud](https://vetter.sh/setup/akamai-cloud/): Puts the strongest 1,000 entries at the top of a Linode Cloud Firewall as drop rules, refreshed hourly through the API, without touching your own rules.
+- [AWS Network Firewall](https://vetter.sh/setup/aws-network-firewall/): Keeps a stateful rule group filled with drop rules for the list, so AWS Network Firewall drops listed addresses on all traffic routed through it, not only web requests.
+- [Azure](https://vetter.sh/setup/azure/): Keeps two deny rules in an Azure network security group filled with the list, so listed addresses can't open new connections to your VMs. Azure Firewall users can load an IP Group too.
+- [Google Cloud](https://vetter.sh/setup/google-cloud/): Keeps two VPC firewall deny rules filled with the list, so listed addresses can't reach your Compute Engine VMs. Cloud Armor Enterprise users can load address groups for load balancers.
