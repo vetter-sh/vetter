@@ -27,8 +27,13 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 ## Edge and CDN
 
+- [Akamai](https://vetter.sh/setup/akamai/): Keeps an Akamai network list updated with Vetter and activates it every hour, so a security policy's IP/Geo Firewall denies listed addresses.
 - [AWS WAF](https://vetter.sh/setup/aws-waf/): Keeps two AWS WAF IP sets filled with the list, so a web ACL rule blocks listed addresses in front of CloudFront, load balancers and API Gateway.
+- [Bunny.net](https://vetter.sh/setup/bunnynet/): Keeps a Bunny Shield custom access list updated with Vetter, so listed addresses are blocked at bunny.net's edge before they reach your origin.
 - [Cloudflare](https://vetter.sh/setup/cloudflare/): Blocks listed addresses at the edge, before they reach your server, using an account IP list and a WAF custom rule.
+- [Fastly](https://vetter.sh/setup/fastly/): Keeps a Fastly Next-Gen WAF IP list or a Delivery service's IP block list updated with Vetter, so listed addresses are blocked at Fastly's edge.
+- [Imperva](https://vetter.sh/setup/imperva/): Keeps the IP list inside an Imperva Cloud WAF ACL policy updated with Vetter, so every site using that policy blocks listed addresses.
+- [Sucuri](https://vetter.sh/setup/sucuri/): Adds the strongest listed addresses to the Sucuri Firewall's IP blocklist through its API, and removes them again when they drop off the list.
 
 ## Linux servers
 
@@ -48,11 +53,13 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 
 - [Apache](https://vetter.sh/setup/apache/): Blocks listed addresses at the web server with Require not ip.
 - [Caddy](https://vetter.sh/setup/caddy/): Blocks listed addresses with a named matcher that the hourly refresh writes and each site block imports.
+- [Envoy](https://vetter.sh/setup/envoy/): Blocks listed addresses using Envoy's RBAC filter, with an hourly script updating a listener file that Envoy reloads automatically.
 - [F5 BIG-IP](https://vetter.sh/setup/f5-big-ip/): Adds the list as an IP Intelligence feed list on BIG-IP AFM and drops listed addresses with an IP Intelligence policy.
 - [HAProxy](https://vetter.sh/setup/haproxy/): Loads the list as an ACL file, so listed addresses get a 403 or are refused before they reach your backends.
 - [LiteSpeed](https://vetter.sh/setup/litespeed/): Blocks listed addresses in OpenLiteSpeed with a rewrite map refreshed hourly. LiteSpeed Enterprise servers block them at the firewall.
 - [nginx](https://vetter.sh/setup/nginx/): Blocks listed addresses at the web server with deny rules.
 - [Traefik](https://vetter.sh/setup/traefik/): Returns 403 to listed addresses through the DenyIP plugin, fed by a generated dynamic config file.
+- [Varnish](https://vetter.sh/setup/varnish/): Blocks listed addresses with a VCL ACL that the hourly refresh writes, checks and loads with a graceful VCL reload.
 
 ## Windows
 
