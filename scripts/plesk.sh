@@ -79,9 +79,9 @@ ssh_client() {
 
 fetch() {
 	if command -v curl >/dev/null 2>&1; then
-		curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 120 --retry 2 -o "$2" "$1"
+		curl -A vetter-setup/plesk -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 120 --retry 2 -o "$2" "$1"
 	elif command -v wget >/dev/null 2>&1; then
-		wget -q --https-only -T 60 -t 2 -O "$2" "$1"
+		wget -U vetter-setup/plesk -q --https-only -T 60 -t 2 -O "$2" "$1"
 	else
 		fail "curl or wget is needed."
 	fi
@@ -273,9 +273,9 @@ lock() {
 fetch() {
 	case "$1" in https://*) ;; *) fail "LIST in /etc/vetter/vetter.conf must start with https://" ;; esac
 	if command -v curl >/dev/null 2>&1; then
-		curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 120 --retry 2 -o "$2" "$1"
+		curl -A vetter-setup/plesk -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 120 --retry 2 -o "$2" "$1"
 	elif command -v wget >/dev/null 2>&1; then
-		wget -q --https-only -T 60 -t 2 -O "$2" "$1"
+		wget -U vetter-setup/plesk -q --https-only -T 60 -t 2 -O "$2" "$1"
 	else
 		fail "curl or wget is needed."
 	fi

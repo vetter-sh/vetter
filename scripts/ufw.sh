@@ -102,9 +102,9 @@ clean() {
 fetch() {
 	case $1 in https://*) ;; *) log "refusing a non-https URL: $1"; return 1 ;; esac
 	if command -v curl >/dev/null 2>&1; then
-		curl -fsS --proto '=https' --max-time 60 --retry 2 -o "$2" "$1"
+		curl -A vetter-setup/ufw -fsS --proto '=https' --max-time 60 --retry 2 -o "$2" "$1"
 	elif command -v wget >/dev/null 2>&1; then
-		wget -q --https-only -T 60 -t 3 -O "$2" "$1"
+		wget -U vetter-setup/ufw -q --https-only -T 60 -t 3 -O "$2" "$1"
 	else
 		log "neither curl nor wget is installed."; return 1
 	fi
