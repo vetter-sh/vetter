@@ -22,7 +22,7 @@ Only attacks:
 - repeated login failures on SSH, mail, FTP and control panels
 - port scans
 
-What does **not** count: our own policy blocks. Blocking a country, a network or a user agent never lists an address on its own.
+What does **not** count: our own policy blocks. An address is only listed for attacks it made itself, never because of its country, network or user agent.
 
 ## Bad bots
 
@@ -34,7 +34,7 @@ AI Shield is separate from the attack lists and is about traffic volume and poli
 
 ## Never listed
 
-Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring and webhook services, large shared networks and private addresses. The published ranges of these services are refreshed nightly.
+Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring and webhook services and large shared networks. The published ranges of these services are refreshed nightly.
 
 ## Scoring
 

@@ -46,7 +46,7 @@ Every list comes in three windows. An address stays on a list while it has attac
 |---|---|
 | `7d` | The default. Recent, active attackers. Includes home and mobile connections. |
 | `30d` | Web server deny lists and anywhere a bit more history helps. Hosting networks only. |
-| `90d` | Persistent attackers. Hosting networks only. Largest list. |
+| `90d` | Persistent attackers who come back over time. Hosting networks only. |
 
 ### Attack lists
 
@@ -62,8 +62,8 @@ Every list comes in three windows. An address stays on a list while it has attac
 
 For AI traffic volume and policy, not attacks: it cuts AI traffic volume, bandwidth and server load, whatever its intent. Not part of All attacks (bad bots, for security, are in `vetter-bot-*`).
 
-- **Order:** bad bots first, then AI and bot networks ranked by how many requests were detected from each in the last 7 days, most first.
-- **Free:** the first 5,000 of that order, re-ranked once a day. Try it first: bad bots, then the busiest AI traffic sources we see. "Block all AI activity" adds the published AI crawler ranges after these, so it only makes a difference with Vetter Pro.
+- **Order:** AI and bot networks first (ranked by requests detected in the last 7 days, busiest first), then bad bots.
+- **Free:** the first 5,000 of that order, re-ranked once a day. Try it first: the busiest AI traffic sources we see. "Block all AI activity" adds the published AI crawler ranges after these, so it only makes a difference with Vetter Pro.
 - **Vetter Pro:** the complete list, updated every hour. AI traffic changes fast and the busiest addresses shift, so 5,000 may stop being enough; with the full list you are covered whatever the order.
 
 | List | Contents |
@@ -117,7 +117,7 @@ Free lists hold up to **10,000 attackers** and up to **5,000 AI Shield IPs**. Al
 
 ## How addresses get listed
 
-Only attacks count: exploit and file probes, login brute force on SSH, mail and admin panels, port scans, requests matching web application firewall attack signatures, and bots caught misbehaving. Blocking a country or network never lists an address on its own. Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring services, large shared networks and private addresses are never listed.
+Only attacks count: exploit and file probes, login brute force on SSH, mail and admin panels, port scans, requests matching web application firewall attack signatures, and bots caught misbehaving. An address is only listed for attacks it made itself, never because of its country or network. Search engines, mainstream AI crawlers, CDN edge servers (Cloudflare, Bunny, Fastly, CloudFront, Sucuri), monitoring services and large shared networks are never listed.
 
 Details: [docs/methodology.md](docs/methodology.md).
 

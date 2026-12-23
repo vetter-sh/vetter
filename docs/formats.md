@@ -38,7 +38,7 @@ Each file is exactly the first N lines of the full `.txt` list from the same bui
 ```
 
 - UTF-8, LF line endings, one address per line.
-- Line 2 gives the entry count and the order: attack lists are strongest first; AI Shield is bad bots first, then most active (both versions share this order; "Block all AI activity" adds the published AI crawler ranges after them); combined files put attacks first, then AI Shield. Line 3 says what kind of list it is.
+- Line 2 gives the entry count and the order: attack lists are strongest first; AI Shield is most active first, then bad bots (both versions share this order; "Block all AI activity" adds the published AI crawler ranges after them); combined files put attacks first, then AI Shield. Line 3 says what kind of list it is.
 - Lines starting with `#` are comments. The header lines are always present (All attacks lists add one pointing to the IPv4 and IPv6 files); keep them if you store the file.
 - To get bare addresses: `grep -v '^#' vetter-all-7d.txt`
 - IPv4 only or IPv6 only: All attacks lists also come as `.v4.txt` and `.v6.txt`, with no comment lines. For other lists: `grep -v -e '^#' -e ':'` (IPv4) or `grep -v '^#' | grep ':'` (IPv6).
