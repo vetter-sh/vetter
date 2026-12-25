@@ -100,7 +100,7 @@ Free lists hold up to **10,000 attackers** and up to **5,000 AI Shield IPs**. Al
 
 **Vetter Lite** raises the limits to 15,000 attackers and 10,000 AI Shield IPs, through a private link for 1 network, with the same hourly updates.
 
-[Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links (Pro: up to 5 networks; MSP & hosting: up to 100), with faster updates (attack lists every 15 minutes, AI Shield every hour) and a licence for systems you manage for clients (MSP & hosting plan).
+[Vetter Pro](https://vetter.sh/#pricing) gives the full lists with no limit, through private download links (Pro: up to 5 networks; MSP & hosting: up to 100), with faster updates (attack lists every 15 minutes, AI Shield every hour) and a license for systems you manage for clients (MSP & hosting plan).
 
 ## Formats
 
@@ -135,7 +135,7 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 
 ## Terms
 
-The free lists can be used on systems you or your own organisation own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a licence: the [MSP & hosting plan](https://vetter.sh/#pricing). Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
+The free lists can be used on systems you or your own organization own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a license: the [MSP & hosting plan](https://vetter.sh/#pricing). Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
 
 Full terms: https://vetter.sh/terms.html · Commercial licensing: licensing@vetter.sh
 

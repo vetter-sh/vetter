@@ -26,7 +26,7 @@ What does **not** count: our own policy blocks. An address is only listed for at
 
 ## Bad bots
 
-Bots join the attack lists only on behaviour: following hidden trap links, ignoring blocks, repeatedly failing visitor checks, declared low-quality crawlers, and AI bots that keep coming back after being blocked. Search engines and mainstream AI crawlers are never listed, and addresses on home and mobile networks are never listed for bot behaviour alone.
+Bots join the attack lists only on behavior: following hidden trap links, ignoring blocks, repeatedly failing visitor checks, declared low-quality crawlers, and AI bots that keep coming back after being blocked. Search engines and mainstream AI crawlers are never listed, and addresses on home and mobile networks are never listed for bot behavior alone.
 
 ## AI Shield
 
