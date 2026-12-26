@@ -2,6 +2,10 @@
 
 Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
 
+## 2026-12-26
+
+- New guide, in alpha: Cisco Meraki MX, with a sync script (`scripts/meraki.py`) that writes the strongest entries to the MX firewall through the Dashboard API. Two methods: Layer 7 rules for port forwarding and 1:1 NAT, or the inbound firewall for networks that already use NAT Exceptions. Tested against a simulated API so far; feedback from live networks is welcome.
+
 ## 2026-12-20
 
 - Free lists hold up to 10,000 entries each, strongest first, and every free file (the `.json` included) comes from the same strongest 10,000. The 7-day and 30-day All attacks lists currently fit within the limit. Full lists: Vetter Pro (https://vetter.sh/#pricing). This replaces the earlier note below about lists being uncapped.
