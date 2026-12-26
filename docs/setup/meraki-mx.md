@@ -2,7 +2,7 @@
 
 Alpha, in testing. Blocks listed addresses on Cisco Meraki MX with firewall rules that a script keeps in sync through the Dashboard API.
 
-The full guide, with the steps, how to check it works and common problems, is on the website:
+The full guide, with the steps, how to check it works and troubleshooting, is on the website:
 
 **https://vetter.sh/setup/meraki-mx/**
 
