@@ -2,6 +2,10 @@
 
 Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
 
+## 2026-12-27
+
+- iptables guide: new log-only steps, with a command that counts the addresses that matched.
+
 ## 2026-12-26
 
 - New guide, in alpha: Cisco Meraki MX, with a sync script (`scripts/meraki.py`) that writes the strongest entries to the MX firewall through the Dashboard API. Two methods: Layer 7 rules for port forwarding and 1:1 NAT, or the inbound firewall for networks that already use NAT Exceptions. Tested against a simulated API so far; feedback from live networks is welcome.
