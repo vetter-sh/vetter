@@ -5,6 +5,7 @@ Changes to list URLs, formats and fields. Anything that could break a working se
 ## 2026-12-27
 
 - iptables guide: new log-only steps, with a command that counts the addresses that matched.
+- `scripts/iptables.sh`: new log-only mode (`VETTER_MODE=log`), `vetter-iptables seen` to list the addresses that matched, and `VETTER_MODE=block` to start blocking. The default is unchanged: it blocks.
 
 ## 2026-12-26
 

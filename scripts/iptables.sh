@@ -19,6 +19,12 @@
 # Router or VM host: also drop forwarded traffic from listed addresses with
 #   curl -fsSL https://vetter.sh/install/iptables.sh | sudo VETTER_FORWARD=1 sh
 #
+# Log only, block nothing (to see what the list would catch):
+#   curl -fsSL https://vetter.sh/install/iptables.sh | sudo VETTER_MODE=log sh
+#   sudo vetter-iptables seen      the addresses that matched, busiest first
+# Start blocking when you're ready:
+#   curl -fsSL https://vetter.sh/install/iptables.sh | sudo VETTER_MODE=block sh
+#
 # Never block an address: put it on its own line in /etc/vetter/allow, or pass
 # it when installing (space-separated IPs or CIDRs):
 #   curl -fsSL https://vetter.sh/install/iptables.sh | sudo VETTER_ALLOW="203.0.113.10" sh
@@ -52,6 +58,7 @@ write_helper() {
 #   vetter-iptables          download the latest list and swap it in (hourly)
 #   vetter-iptables boot     load the last good list (at boot)
 #   vetter-iptables status   show what is loaded
+#   vetter-iptables seen     addresses that matched in log-only mode, last 7 days
 #
 # Addresses in /etc/vetter/allow (one IP or CIDR per line) are never blocked.
 # A failed or invalid download changes nothing: the current list stays loaded.
@@ -64,8 +71,9 @@ BASE=${VETTER_BASE:-https://vetter.sh/lists/}
 LIST=vetter-all-7d
 MIN=500
 MAXELEM=200000
-METHOD=iptables IPT=iptables IP6T=ip6tables FORWARD=no
+METHOD=iptables IPT=iptables IP6T=ip6tables FORWARD=no MODE=block
 [ -r "$CONF" ] && . "$CONF"
+[ "$MODE" = log ] || MODE=block
 
 O='(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])'
 RE4="^$O\.$O\.$O\.$O(/(3[0-2]|[12][0-9]|[89]))?\$"
@@ -142,18 +150,32 @@ allow() {
 	load vetter4-allow inet "$T/a4" && load vetter6-allow inet6 "$T/a6"
 }
 
-rule() { printf '%s -m set --match-set vetter%s src -m set ! --match-set vetter%s-allow src -j DROP' "$2" "$1" "$1"; }
+# rule <iptables command> <-C|-I|-D> <4|6> <chain> <block|log>
+rule() {
+	if [ "$5" = log ]; then
+		"$1" -w "$2" "$4" -m set --match-set "vetter$3" src -m set ! --match-set "vetter$3-allow" src \
+			-m conntrack --ctstate NEW -j LOG --log-prefix "vetter: "
+	else
+		"$1" -w "$2" "$4" -m set --match-set "vetter$3" src -m set ! --match-set "vetter$3-allow" src -j DROP
+	fi
+}
+# Remove every copy of a rule: unrule <iptables command> <4|6> <chain> <block|log>
+unrule() { while rule "$1" -C "$2" "$3" "$4" 2>/dev/null; do rule "$1" -D "$2" "$3" "$4" || break; done; }
 
 v6ok() { $IP6T -w -S INPUT >/dev/null 2>&1; }
 
-# One DROP rule per family at the top of INPUT (and FORWARD if chosen). UFW's rules live in its own files.
+# One rule per family at the top of INPUT (and FORWARD if chosen): DROP, or LOG in log-only mode.
+# The other mode's rule is removed only once the wanted one is in place. UFW's rules live in its own files.
 rules() {
 	[ "$METHOD" = ufw ] || [ "${VETTER_NORULES:-}" = 1 ] && return 0
 	r=0; chains=INPUT; [ "$FORWARD" = yes ] && chains="INPUT FORWARD"
+	other=log; [ "$MODE" = log ] && other=block
 	for c in $chains; do
-		$IPT -w -C $(rule 4 $c) 2>/dev/null || $IPT -w -I $(rule 4 $c) || { log "could not add the IPv4 rule to $c."; r=1; }
+		if rule $IPT -C 4 $c $MODE 2>/dev/null || rule $IPT -I 4 $c $MODE; then unrule $IPT 4 $c $other
+		else log "could not add the IPv4 rule to $c."; r=1; fi
 		if v6ok; then
-			$IP6T -w -C $(rule 6 $c) 2>/dev/null || $IP6T -w -I $(rule 6 $c) || { log "could not add the IPv6 rule to $c."; r=1; }
+			if rule $IP6T -C 6 $c $MODE 2>/dev/null || rule $IP6T -I 6 $c $MODE; then unrule $IP6T 6 $c $other
+			else log "could not add the IPv6 rule to $c."; r=1; fi
 		fi
 	done
 	return $r
@@ -207,8 +229,7 @@ stop() {
 	r=0
 	if [ "$METHOD" != ufw ]; then
 		for c in INPUT FORWARD; do
-			while $IPT -w -C $(rule 4 $c) 2>/dev/null; do $IPT -w -D $(rule 4 $c) || break; done
-			while $IP6T -w -C $(rule 6 $c) 2>/dev/null; do $IP6T -w -D $(rule 6 $c) || break; done
+			for m in block log; do unrule $IPT 4 $c $m; unrule $IP6T 6 $c $m; done
 		done
 	fi
 	for s in vetter4 vetter6 vetter4-allow vetter6-allow vetter4n vetter6n vetter4-allown vetter6-allown; do
@@ -220,6 +241,7 @@ stop() {
 
 status() {
 	printf 'Method:   %s' "$METHOD"; [ "$METHOD" = ufw ] && echo || echo " ($IPT, $IP6T)"
+	[ "$MODE" = log ] && echo 'Mode:     log only (nothing is blocked)' || echo 'Mode:     blocking'
 	printf 'Loaded:   %s IPv4, %s IPv6 addresses\n' "$(count vetter4)" "$(count vetter6)"
 	a4=$(count vetter4-allow); a6=$(count vetter6-allow)
 	printf 'Allowed:  %s IPv4, %s IPv6 entries in %s (loopback is always allowed)\n' "$((${a4:-1} - 1))" "$((${a6:-1} - 1))" "$ALLOW"
@@ -239,12 +261,23 @@ status() {
 	return 0
 }
 
+# Addresses that matched in log-only mode, busiest first.
+seen() {
+	T=$(mktemp) || exit 1
+	if command -v journalctl >/dev/null 2>&1; then journalctl -k -q --no-pager --since "-7 days" 2>/dev/null
+	else cat /var/log/kern.log /var/log/messages 2>/dev/null; fi |
+		sed -n 's/.*vetter: .*SRC=\([^ ]*\) .*/\1/p' | sort | uniq -c | sort -rn > "$T"
+	printf 'Connections  Address   (%s different addresses, last 7 days)\n' "$(($(wc -l < "$T")))"
+	head -n 20 "$T"; rm -f "$T"
+}
+
 case "${1:-refresh}" in
 	refresh) refresh ;;
 	boot) boot ;;
 	status) status ;;
+	seen) seen ;;
 	stop) stop ;;
-	*) echo "usage: vetter-iptables [refresh|boot|status]" >&2; exit 2 ;;
+	*) echo "usage: vetter-iptables [refresh|boot|status|seen]" >&2; exit 2 ;;
 esac
 HELPER_EOF
 	chmod 755 "$1"
@@ -425,6 +458,9 @@ install() {
 	backend
 	fwd=no
 	case ${VETTER_FORWARD:-} in 1|yes) fwd=yes ;; "") [ -f "$CONF" ] && fwd=$(sed -n 's/^FORWARD=//p' "$CONF") ;; esac
+	was=block; [ -f "$CONF" ] && grep -qx 'MODE=log' "$CONF" && was=log
+	mode=$was
+	case ${VETTER_MODE:-} in log|block) mode=$VETTER_MODE ;; "") ;; *) fail "VETTER_MODE is log or block, not '$VETTER_MODE'. Nothing was changed." ;; esac
 	setup_allow
 	mkdir -p "$STATE"
 	{
@@ -433,6 +469,7 @@ install() {
 		echo "IPT=$IPT"
 		echo "IP6T=$IP6T"
 		echo "FORWARD=$fwd"
+		echo "MODE=$mode"
 	} > "$CONF"
 	write_helper "$HELPER"
 
@@ -442,22 +479,31 @@ install() {
 		say "Vetter: the download failed; the list loaded before stays in use."
 	fi
 	b=$(ssh_blocked); b=${b% }
-	if [ -n "$b" ]; then
-		[ $first = 1 ] && cleanup >/dev/null 2>&1
+	if [ -n "$b" ] && [ $mode = log ]; then
+		say "Note: your SSH session comes from $b, which is on the list. Add it to $ALLOW before you start blocking."
+	elif [ -n "$b" ]; then
+		if [ $first = 1 ]; then cleanup >/dev/null 2>&1
+		else sed -i "s/^MODE=.*/MODE=$was/" "$CONF"; fi     # stay in the mode it was in
 		fail "your SSH session comes from $b, which is on the list. To keep access, add it to the allow list: curl -fsSL $URL | sudo VETTER_ALLOW=\"$b\" sh"
 	fi
 	"$HELPER" boot >/dev/null 2>&1
-	if ! $IPT -w -C INPUT -m set --match-set vetter4 src -m set ! --match-set vetter4-allow src -j DROP 2>/dev/null; then
+	target=DROP; [ $mode = log ] && target=LOG
+	if ! $IPT -w -S INPUT 2>/dev/null | grep -q "match-set vetter4 src.*-j $target"; then
 		[ $first = 1 ] && cleanup >/dev/null 2>&1
 		fail "could not add the iptables rule."
 	fi
 	schedule
 
-	say "Vetter is blocking $(ipset list vetter4 -t | sed -n 's/^Number of entries: //p') IPv4 and $(ipset list vetter6 -t | sed -n 's/^Number of entries: //p') IPv6 addresses. Refreshes hourly."
+	doing="blocking"; [ $mode = log ] && doing="logging, not blocking,"
+	say "Vetter is $doing $(ipset list vetter4 -t | sed -n 's/^Number of entries: //p') IPv4 and $(ipset list vetter6 -t | sed -n 's/^Number of entries: //p') IPv6 addresses. Refreshes hourly."
 	[ "$IPT" = iptables ] || say "Rules are in the $IPT ruleset, where your other rules are."
 	has firewall-cmd && systemctl is-active -q firewalld 2>/dev/null && say "Note: firewalld is running. The firewalld guide (https://vetter.sh/setup/firewalld/) fits this server better."
 	say "Never block an address: add it to $ALLOW"
 	say "Check any time with: $HELPER status"
+	if [ $mode = log ]; then
+		say "See what matched: $HELPER seen"
+		say "Start blocking: curl -fsSL $URL | sudo VETTER_MODE=block sh"
+	fi
 	say "To remove: curl -fsSL $URL | sudo sh -s uninstall"
 }
 
