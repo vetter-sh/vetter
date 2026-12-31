@@ -10,6 +10,6 @@ We'll acknowledge within 3 working days and keep you updated until it's fixed.
 
 The lists are served only from `https://vetter.sh/lists/` over HTTPS. Don't load them from copies elsewhere.
 
-Every setup guide treats the downloaded file as data: entries are added to address sets or deny rules, never executed. The one exception is the MikroTik `.rsc` file, which RouterOS imports as a script. If you'd rather not import a script, use the `.txt` list with your own parser instead.
+Every setup guide treats the downloaded file as data: entries are added to address sets or deny rules, never executed. The MikroTik guide does this too: the router checks the certificate and adds a line only if it is a valid IP. The older `.rsc` file still exists for people who use it, but RouterOS runs it as a script, so we recommend the guide instead.
 
 A blocklist can block legitimate traffic. Keep your own management addresses on an allow rule placed above the block rule, so a bad list can never lock you out.

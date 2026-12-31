@@ -1,6 +1,6 @@
 # MikroTik
 
-Fetches the list as a RouterOS script and imports it hourly.
+Downloads the plain text list, checks every line, and loads it into an address list every hour.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

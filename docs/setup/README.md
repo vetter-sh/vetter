@@ -12,7 +12,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [GL.iNet](https://vetter.sh/setup/glinet/): One command adds Vetter through the banIP plug-in on firmware 4.x, refreshed hourly.
 - [IPFire](https://vetter.sh/setup/ipfire/): Drops listed addresses on IPFire 2.x with an ipset set and two rules in firewall.local, IPFire's documented place for custom firewall rules.
 - [Juniper](https://vetter.sh/setup/juniper/): Loads the IPv4 and IPv6 lists as dynamic addresses that the SRX refreshes itself, then denies them in a security policy.
-- [MikroTik](https://vetter.sh/setup/mikrotik/): Fetches the list as a RouterOS script and imports it hourly.
+- [MikroTik](https://vetter.sh/setup/mikrotik/): Downloads the plain text list, checks every line, and loads it into an address list every hour.
 - [OpenWrt](https://vetter.sh/setup/openwrt/): Adds Vetter to banIP as a custom feed and refreshes it hourly.
 - [OPNsense](https://vetter.sh/setup/opnsense/): Loads the list as a URL Table alias and refreshes it hourly.
 - [Palo Alto](https://vetter.sh/setup/palo-alto/): Reads the list as an external dynamic list and refreshes it on its own.

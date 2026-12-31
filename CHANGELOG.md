@@ -2,6 +2,11 @@
 
 Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
 
+## 2026-12-30
+
+- MikroTik guide: new, safer setup. The router now checks the certificate, downloads the plain text list and accepts only valid IPs, instead of importing a downloaded script. **If you use the older setup, please paste the new block:** it replaces the old script, schedule and rules. The old one also did not reload the list right after a reboot; the new one does.
+- The `.rsc` files stay available, so existing setups keep working.
+
 ## 2026-12-27
 
 - iptables guide: new log-only steps, with a command that counts the addresses that matched.

@@ -111,7 +111,7 @@ Free lists hold up to **10,000 attackers** and up to **5,000 AI Shield IPs**. Al
 | `.csv` | Tools that read a table from a URL (Graylog). Columns `ip,categories` |
 | `.f5.txt` | F5 BIG-IP AFM IP Intelligence feed lists (`address,mask,bl,`) |
 | `.wazuh.txt` | Wazuh CDB lists (`key:value`, value = attack types) |
-| `.rsc` | MikroTik RouterOS `/import` script |
+| `.rsc` | MikroTik RouterOS `/import` script, kept for existing setups. New setups: see the [MikroTik guide](https://vetter.sh/setup/mikrotik/) |
 | `.edl.txt` | Palo Alto Networks external dynamic lists (no comment lines) |
 | `.v4.txt` / `.v6.txt` | UniFi Network Lists, SonicWall dynamic groups and other devices that take one address family per list, bare addresses only |
 

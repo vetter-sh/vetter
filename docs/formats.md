@@ -98,6 +98,8 @@ New categories may be added. Treat unknown values as plain attack evidence.
 
 ## `.rsc` (MikroTik RouterOS)
 
+Kept for existing setups. New setups should follow [the MikroTik guide](https://vetter.sh/setup/mikrotik/), which loads the plain `.v4.txt` and `.v6.txt` lists and never runs a downloaded script. If you still import this file, always fetch it with `check-certificate=yes`, because RouterOS does not check certificates by default.
+
 A RouterOS script for `/import`. It loads all entries into the address list `vetter-new` with `timeout=3d` (kept in memory, so hourly updates don't write to flash), then removes the old `vetter` list and renames `vetter-new` to `vetter`. IPv4 and IPv6 are handled in the same file. See [vetter.sh/setup/mikrotik](https://vetter.sh/setup/mikrotik/).
 
 ## `.edl.txt` (Palo Alto Networks)
