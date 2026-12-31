@@ -2,6 +2,10 @@
 
 Changes to list URLs, formats and fields. Anything that could break a working setup is announced here before it happens.
 
+## 2026-12-31
+
+- IPFire guide: new, simpler setup in one paste, tested on IPFire 2.29 Core Update 207. It keeps the current list when a download fails or comes back too short, and skips private network ranges. **If you use the older setup, please take out its rules in `firewall.local` and its hourly job before you paste the new one.**
+
 ## 2026-12-30
 
 - MikroTik guide: new, safer setup. The router now checks the certificate, downloads the plain text list and accepts only valid IPs, instead of importing a downloaded script. **If you use the older setup, please paste the new block:** it replaces the old script, schedule and rules. The old one also did not reload the list right after a reboot; the new one does.

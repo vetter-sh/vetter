@@ -1,6 +1,6 @@
 # IPFire
 
-Drops listed addresses on IPFire 2.x with an ipset set and two rules in firewall.local, IPFire's documented place for custom firewall rules.
+Drops listed IPs on IPFire 2.x with an ipset set and two rules in firewall.local, IPFire's own file for custom firewall rules.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 
