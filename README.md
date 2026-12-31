@@ -133,6 +133,32 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 - Download each list **no more than once an hour** per system. Clients that download much more often may be rate limited.
 - Use HTTPS. Plain HTTP works for `/lists/` only, for old devices that can't do TLS, and gives no protection against the list being altered in transit.
 
+## Listed in
+
+- [pfBlockerNG feeds](https://github.com/pfBlockerNG/feeds) (labeled Experimental)
+- [FilterLists](https://filterlists.com/)
+- [free-for-dev](https://github.com/ripienaar/free-for-dev)
+- [Open-Source-Threat-Intel-Feeds](https://github.com/Bert-JanP/Open-Source-Threat-Intel-Feeds)
+- [awesome-suricata](https://github.com/satta/awesome-suricata)
+
+## Add Vetter to your project
+
+Open-source projects may include the free list URLs as an option or a default, without asking us.
+
+| List | URL |
+|---|---|
+| All attacks, IPv4 and IPv6 | `https://vetter.sh/lists/vetter-all-7d.txt` |
+| All attacks, IPv4 only | `https://vetter.sh/lists/vetter-all-7d.v4.txt` |
+| All attacks, IPv6 only | `https://vetter.sh/lists/vetter-all-7d.v6.txt` |
+
+- Have each installation download the list from vetter.sh itself, at most once an hour.
+- Don't publish copies or include the lists in another blocklist without written permission. Copies go stale, and IPs we removed would stay blocked.
+- Keep the header line that names Vetter as the source. Your tool may strip comments when it loads the list.
+- Commercial products need written permission to ship the URLs as a default: licensing@vetter.sh
+- The free lists are for your users' own systems. Protecting systems they manage for clients needs the [MSP & hosting plan](https://vetter.sh/msp/).
+
+Added Vetter to your project, or need another format? Email contact@vetter.sh.
+
 ## Terms
 
 The free lists can be used on systems you or your own organization own or operate, including business use. Deploying them on systems you manage for clients (MSPs, agencies, consultants, hosting providers) needs a license: the [MSP & hosting plan](https://vetter.sh/#pricing). Selling the lists, including them in a paid product, or publishing copies or mirrors needs written permission. Keep the header line that names Vetter as the source. No warranty.
