@@ -135,7 +135,6 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 
 ## Listed in
 
-- [pfBlockerNG feeds](https://github.com/pfBlockerNG/feeds) (labeled Experimental)
 - [FilterLists](https://filterlists.com/)
 - [free-for-dev](https://github.com/ripienaar/free-for-dev)
 - [Open-Source-Threat-Intel-Feeds](https://github.com/Bert-JanP/Open-Source-Threat-Intel-Feeds)
