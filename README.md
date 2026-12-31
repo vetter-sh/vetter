@@ -137,6 +137,7 @@ Email **delist@vetter.sh** with the address and what you were doing at the time.
 
 - [FilterLists](https://filterlists.com/)
 - [free-for-dev](https://github.com/ripienaar/free-for-dev)
+- [stack-on-a-budget](https://github.com/255kb/stack-on-a-budget)
 - [Open-Source-Threat-Intel-Feeds](https://github.com/Bert-JanP/Open-Source-Threat-Intel-Feeds)
 - [awesome-suricata](https://github.com/satta/awesome-suricata)
 
