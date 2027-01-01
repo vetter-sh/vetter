@@ -1,6 +1,6 @@
 # WordPress
 
-The Vetter plugin blocks listed IPs on the login page, XML-RPC and every form post, or on the whole site.
+Keeps known attackers away from your WordPress logins, forms, and checkout.
 
 The full guide, with the steps, how to check it works and common problems, is on the website:
 

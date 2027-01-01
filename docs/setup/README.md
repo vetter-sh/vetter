@@ -77,7 +77,7 @@ Full guides for every platform are on the website: **https://vetter.sh/setup/**
 - [MediaWiki](https://vetter.sh/setup/mediawiki/): Loads the list from a local file through $wgProxyList, so listed IPs can read the wiki but can't edit it. The file is refreshed hourly.
 - [OpenMage](https://vetter.sh/setup/openmage/): The Vetter module for OpenMage (Magento 1) blocks listed IPs on login pages and every form post, checkout included, or on the whole store.
 - [phpBB](https://vetter.sh/setup/phpbb/): phpBB can't load an IP list, so this blocks the list at the firewall or at nginx in front of the board, refreshed hourly.
-- [WordPress](https://vetter.sh/setup/wordpress/): The Vetter plugin blocks listed IPs on the login page, XML-RPC and every form post, or on the whole site.
+- [WordPress](https://vetter.sh/setup/wordpress/): Keeps known attackers away from your WordPress logins, forms, and checkout.
 - [XenForo](https://vetter.sh/setup/xenforo/): XenForo has no documented way to load an IP list, so this blocks the list at the firewall or at nginx in front of the forum, refreshed hourly.
 
 ## Hosting control panels
